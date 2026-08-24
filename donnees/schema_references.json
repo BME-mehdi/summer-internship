@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://respirateur-anesthesie/schema/references.json",
+  "title": "Schéma des paramètres physiques tracés (§ 3.4)",
+  "description": "Chaque paramètre physique DOIT porter valeur, incertitude, distribution, source et statut.",
+  "type": "object",
+  "minProperties": 0,
+  "additionalProperties": {
+    "type": "object",
+    "required": ["valeur", "source", "statut"],
+    "additionalProperties": false,
+    "properties": {
+      "valeur": {
+        "description": "Valeur numérique en unités SI (ADR-001).",
+        "type": "number"
+      },
+      "unite": {
+        "description": "Unité SI de la valeur, à titre documentaire.",
+        "type": "string"
+      },
+      "incertitude": {
+        "description": "Écart-type ou demi-étendue, mêmes unités que la valeur.",
+        "type": "number",
+        "minimum": 0
+      },
+      "distribution": {
+        "description": "Loi de probabilité associée pour la propagation d'incertitude.",
+        "type": "string",
+        "enum": ["normale", "uniforme", "lognormale", "triangulaire", "deterministe"]
+      },
+      "source": {
+        "description": "Citation traçable de la valeur.",
+        "type": "string",
+        "minLength": 1
+      },
+      "statut": {
+        "description": "Niveau de crédibilité de la valeur.",
+        "type": "string",
+        "enum": ["a_verifier", "valide_litterature", "valide_manuel"]
+      },
+      "commentaire": {
+        "type": "string"
+      }
+    }
+  }
+}

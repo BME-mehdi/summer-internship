@@ -1,0 +1,27 @@
+# Configuration des crochets de pré-commit (M0, instruction 11).
+# Exécute lint, typage et tests rapides avant chaque commit.
+# Installation : uv run pre-commit install
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        entry: uv run ruff check
+        language: system
+        types: [python]
+        pass_filenames: false
+        args: ["respirateur", "ihm", "verification", "tests"]
+      - id: mypy
+        name: mypy (typage strict)
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+        args: ["respirateur"]
+      - id: pytest-rapide
+        name: pytest (tests rapides)
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true

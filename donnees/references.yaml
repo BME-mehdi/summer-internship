@@ -1,0 +1,33 @@
+# Paramètres physiques tracés (§ 3.4, ADR-001, ADR-005).
+#
+# Toute valeur numérique physique du noyau DOIT figurer ici (jamais en dur).
+# Structure imposée par donnees/schema_references.json :
+#   valeur (SI) · incertitude · distribution · source · statut.
+#
+# Statuts : a_verifier | valide_litterature | valide_manuel.
+# À ce stade M0, seules les valeurs strictement nécessaires à l'amorçage
+# figurent ; les phases M2+ enrichissent ce fichier.
+
+compliance_circuit_adulte:
+  valeur: 2.5e-09            # m³·Pa⁻¹  (≈ 2,5 mL/cmH₂O)
+  unite: "m^3/Pa"
+  incertitude: 0.8e-09
+  distribution: normale
+  source: "Réf. [12], tableau 3 — à confirmer sur manuel technique"
+  statut: a_verifier
+
+resistance_circuit_adulte:
+  valeur: 6.0e+05            # Pa·s·m⁻³ (≈ 6 cmH₂O/L/s)
+  unite: "Pa*s/m^3"
+  incertitude: 2.0e+05
+  distribution: normale
+  source: "Réf. [12], tableau 3 — à confirmer sur manuel technique"
+  statut: a_verifier
+
+pression_atmospherique_reference:
+  valeur: 101325.0         # Pa
+  unite: "Pa"
+  incertitude: 0.0
+  distribution: deterministe
+  source: "CGPM 1954 — atmosphère normale"
+  statut: valide_litterature

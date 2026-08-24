@@ -1,0 +1,64 @@
+[project]
+name = "respirateur-anesthesie"
+version = "1.0.0"
+description = "Poste de travail d'anesthésie virtuel — noyau physique, dispositif simulé, synoptique dynamique"
+readme = "docs/cahier-des-charges.md"
+requires-python = ">=3.12"
+authors = [{ name = "Équipe de simulation" }]
+license = { text = "Propriétaire — usage de recherche et d'enseignement" }
+
+# ADR-005 : reproductibilité — toutes les versions sont épinglées exactement.
+# Aucune contrainte de version ouverte n'est admise dans ce projet.
+dependencies = [
+  "numpy==2.2.1",
+  "scipy==1.15.1",
+  "pyyaml==6.0.2",
+  "jsonschema==4.23.0",
+  "pyarrow==18.1.0",
+]
+
+[project.optional-dependencies]
+ihm = [
+  "PySide6==6.8.1",
+  "pyqtgraph==0.13.7",
+]
+verif = [
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "hypothesis==6.123.2",
+  "mutmut==3.2.1",
+]
+etudes = [
+  "pandas==2.2.3",
+  "matplotlib==3.10.0",
+  "SALib==1.5.1",
+  "cma==4.0.0",
+]
+# doc : outillage de rendu installé tardivement (cf. phase M12).
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["respirateur", "ihm", "verification"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_optional = true
+files = ["respirateur"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
