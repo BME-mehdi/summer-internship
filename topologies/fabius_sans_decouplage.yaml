@@ -1,0 +1,228 @@
+# Variante comparative (étude 1) — Fabius GS SANS découplage du gaz frais.
+#
+# Ce fichier est obtenu par DIFFÉRENCE MINIMALE avec fabius_gs.yaml
+# (ADR-004, porte G1.4) : seuls changent les métadonnées et le paramètre
+# `presente` de la valve de découplage, qui passe à `false`. Aucune ligne de
+# code spécifique n'est requise pour charger et simuler cette variante — c'est
+# le test décisif de la validité d'ADR-004.
+
+metadonnees:
+  nom_machine: "Dräger Fabius GS (sans découplage)"
+  version: "1.0"
+  auteur: "Équipe de simulation"
+  date: "2025-01-01"
+  description: >
+    Variante comparative : le gaz frais n'est pas découplé du cycle
+    inspiratoire. Le débit de gaz frais influence alors le volume courant.
+
+composants:
+  # -- Alimentations en gaz (pressions sources) ---------------------------
+  - identifiant: alim_o2
+    type: alimentation
+    parametres: { gaz: "O2", pression_source: 411000.0 }   # ~4 bar rel + atm
+    ports: [sortie]
+    position: { x: 0.0, y: 0.0 }
+    couche_affichage: pneumatique
+  - identifiant: alim_air
+    type: alimentation
+    parametres: { gaz: "AIR", pression_source: 411000.0 }
+    ports: [sortie]
+    position: { x: 0.0, y: 60.0 }
+    couche_affichage: pneumatique
+  - identifiant: alim_n2o
+    type: alimentation
+    parametres: { gaz: "N2O", pression_source: 411000.0 }
+    ports: [sortie]
+    position: { x: 0.0, y: 120.0 }
+    couche_affichage: pneumatique
+
+  # -- Débitmètres -------------------------------------------------------
+  - identifiant: debitmetre_o2
+    type: debitmetre
+    parametres: { debit_consigne: 1.6667e-05, precision_relative: 0.05 }  # 1 L/min
+    ports: [entree, sortie]
+    position: { x: 100.0, y: 0.0 }
+    couche_affichage: pneumatique
+  - identifiant: debitmetre_air
+    type: debitmetre
+    parametres: { debit_consigne: 0.0, precision_relative: 0.05 }
+    ports: [entree, sortie]
+    position: { x: 100.0, y: 60.0 }
+    couche_affichage: pneumatique
+  - identifiant: debitmetre_n2o
+    type: debitmetre
+    parametres: { debit_consigne: 0.0, precision_relative: 0.05 }
+    ports: [entree, sortie]
+    position: { x: 100.0, y: 120.0 }
+    couche_affichage: pneumatique
+
+  # -- Bloc de dosage (mélange des gaz frais) ----------------------------
+  - identifiant: bloc_dosage
+    type: jonction
+    parametres: { volume: 5.0e-06 }
+    ports: [e_o2, e_air, e_n2o, sortie]
+    position: { x: 200.0, y: 60.0 }
+    couche_affichage: pneumatique
+
+  # -- Vaporisateur ------------------------------------------------------
+  - identifiant: vaporisateur
+    type: vaporisateur_by_pass_variable
+    parametres: { agent: "sevoflurane", reglage_cadran: 0.02, temperature_cuve: 293.15 }
+    ports: [entree, sortie]
+    position: { x: 300.0, y: 60.0 }
+    couche_affichage: pneumatique
+
+  # -- Valve de découplage du gaz frais ----------------------------------
+  - identifiant: valve_decouplage
+    type: valve_decouplage
+    parametres: { presente: false, aire_ouverture: 3.0e-05, defaillante: false }
+    ports: [entree, sortie]
+    position: { x: 400.0, y: 60.0 }
+    couche_affichage: pneumatique
+
+  # -- Jonction d'injection du gaz frais dans la branche inspiratoire -----
+  - identifiant: jonction_frais
+    type: jonction
+    parametres: { volume: 5.0e-06 }
+    ports: [gaz_frais, retour_piston, sortie]
+    position: { x: 500.0, y: 90.0 }
+    couche_affichage: pneumatique
+
+  # -- Entraînement piston ------------------------------------------------
+  - identifiant: piston
+    type: piston
+    parametres:
+      course_max: 1.5e-03
+      aire: 0.9e-02
+      compliance_interne: 1.0e-09
+      vitesse_max: 2.0
+    ports: [entree, sortie]
+    position: { x: 500.0, y: 180.0 }
+    couche_affichage: controle
+
+  # -- Clapet inspiratoire -----------------------------------------------
+  - identifiant: clapet_inspiratoire
+    type: clapet_unidirectionnel
+    parametres: { pression_ouverture: 20.0, resistance_ouvert: 5.0e04, sens: "inspiratoire" }
+    ports: [entree, sortie]
+    position: { x: 600.0, y: 90.0 }
+    couche_affichage: pneumatique
+
+  # -- Tuyau inspiratoire (chaîne de volumes) ----------------------------
+  - identifiant: tuyau_inspiratoire
+    type: tuyau
+    parametres:
+      longueur: 1.1
+      diametre: 0.022
+      compliance_paroi: 1.0e-09
+      nb_volumes_serie: 4
+    ports: [entree, sortie]
+    position: { x: 700.0, y: 90.0 }
+    couche_affichage: pneumatique
+
+  # -- Pièce en Y --------------------------------------------------------
+  - identifiant: piece_y
+    type: jonction
+    parametres: { volume: 1.0e-05 }
+    ports: [inspiratoire, patient, expiratoire]
+    position: { x: 800.0, y: 120.0 }
+    couche_affichage: pneumatique
+
+  # -- Poumon patient ----------------------------------------------------
+  - identifiant: poumon
+    type: poumon
+    parametres:
+      modele: "rc"
+      compliance: 5.1e-07     # ~50 mL/cmH2O
+      resistance: 5.0e05      # ~5 cmH2O/L/s
+      volume_repos: 2.5e-03
+    ports: [entree]
+    position: { x: 900.0, y: 120.0 }
+    couche_affichage: pneumatique
+
+  # -- Tuyau expiratoire -------------------------------------------------
+  - identifiant: tuyau_expiratoire
+    type: tuyau
+    parametres:
+      longueur: 1.1
+      diametre: 0.022
+      compliance_paroi: 1.0e-09
+      nb_volumes_serie: 4
+    ports: [entree, sortie]
+    position: { x: 800.0, y: 60.0 }
+    couche_affichage: pneumatique
+
+  # -- Clapet expiratoire ------------------------------------------------
+  - identifiant: clapet_expiratoire
+    type: clapet_unidirectionnel
+    parametres: { pression_ouverture: 20.0, resistance_ouvert: 5.0e04, sens: "expiratoire" }
+    ports: [entree, sortie]
+    position: { x: 700.0, y: 30.0 }
+    couche_affichage: pneumatique
+
+  # -- Absorbeur à chaux sodée -------------------------------------------
+  - identifiant: absorbeur
+    type: absorbeur_chaux_sodee
+    parametres:
+      volume_absorbant: 1.5e-03
+      nb_tranches: 10
+      taux_hydratation: 0.15
+    ports: [entree, sortie]
+    position: { x: 550.0, y: 30.0 }
+    couche_affichage: pneumatique
+
+  # -- Jonction expiratoire (retour piston + branche manuelle) -----------
+  - identifiant: jonction_expiratoire
+    type: jonction
+    parametres: { volume: 5.0e-06 }
+    ports: [entree, vers_piston, vers_apl, vers_ballon]
+    position: { x: 450.0, y: 30.0 }
+    couche_affichage: pneumatique
+
+  # -- Valve APL ---------------------------------------------------------
+  - identifiant: valve_apl
+    type: valve_apl
+    parametres: { seuil_reglable: 1962.0, mode_manuel: false }  # ~20 cmH2O
+    ports: [entree, sortie]
+    position: { x: 350.0, y: 0.0 }
+    couche_affichage: surete
+
+  # -- Ballon réservoir (branche manuelle) -------------------------------
+  - identifiant: ballon
+    type: ballon
+    parametres: { volume_nominal: 2.3e-03, compliance_non_lineaire: 1.0e-08 }
+    ports: [entree]
+    position: { x: 350.0, y: 60.0 }
+    couche_affichage: pneumatique
+
+  # -- Évacuation vers l'atmosphère (puits de pression) ------------------
+  - identifiant: evacuation
+    type: alimentation
+    parametres: { gaz: "AIR", pression_source: 101325.0 }
+    ports: [entree]
+    position: { x: 250.0, y: 0.0 }
+    couche_affichage: pneumatique
+
+connexions:
+  - { origine: { composant: alim_o2, port: sortie }, destination: { composant: debitmetre_o2, port: entree } }
+  - { origine: { composant: debitmetre_o2, port: sortie }, destination: { composant: bloc_dosage, port: e_o2 } }
+  - { origine: { composant: alim_air, port: sortie }, destination: { composant: debitmetre_air, port: entree } }
+  - { origine: { composant: debitmetre_air, port: sortie }, destination: { composant: bloc_dosage, port: e_air } }
+  - { origine: { composant: alim_n2o, port: sortie }, destination: { composant: debitmetre_n2o, port: entree } }
+  - { origine: { composant: debitmetre_n2o, port: sortie }, destination: { composant: bloc_dosage, port: e_n2o } }
+  - { origine: { composant: bloc_dosage, port: sortie }, destination: { composant: vaporisateur, port: entree } }
+  - { origine: { composant: vaporisateur, port: sortie }, destination: { composant: valve_decouplage, port: entree } }
+  - { origine: { composant: valve_decouplage, port: sortie }, destination: { composant: jonction_frais, port: gaz_frais } }
+  - { origine: { composant: piston, port: sortie }, destination: { composant: jonction_frais, port: retour_piston } }
+  - { origine: { composant: jonction_frais, port: sortie }, destination: { composant: clapet_inspiratoire, port: entree } }
+  - { origine: { composant: clapet_inspiratoire, port: sortie }, destination: { composant: tuyau_inspiratoire, port: entree } }
+  - { origine: { composant: tuyau_inspiratoire, port: sortie }, destination: { composant: piece_y, port: inspiratoire } }
+  - { origine: { composant: piece_y, port: patient }, destination: { composant: poumon, port: entree }, volume_mort: 5.0e-06 }
+  - { origine: { composant: piece_y, port: expiratoire }, destination: { composant: tuyau_expiratoire, port: entree } }
+  - { origine: { composant: tuyau_expiratoire, port: sortie }, destination: { composant: clapet_expiratoire, port: entree } }
+  - { origine: { composant: clapet_expiratoire, port: sortie }, destination: { composant: absorbeur, port: entree } }
+  - { origine: { composant: absorbeur, port: sortie }, destination: { composant: jonction_expiratoire, port: entree } }
+  - { origine: { composant: jonction_expiratoire, port: vers_piston }, destination: { composant: piston, port: entree } }
+  - { origine: { composant: jonction_expiratoire, port: vers_apl }, destination: { composant: valve_apl, port: entree } }
+  - { origine: { composant: jonction_expiratoire, port: vers_ballon }, destination: { composant: ballon, port: entree } }
+  - { origine: { composant: valve_apl, port: sortie }, destination: { composant: evacuation, port: entree } }

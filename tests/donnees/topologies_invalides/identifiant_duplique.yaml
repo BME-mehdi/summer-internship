@@ -1,0 +1,23 @@
+# Topologie malformée : IDENTIFIANT DUPLIQUÉ.
+# Deux composants portent l'identifiant « source ».
+# Elle DOIT être rejetée avec un message nommant l'erreur (porte G1.3).
+
+metadonnees:
+  nom_machine: "Test — identifiant dupliqué"
+  version: "1.0"
+
+composants:
+  - identifiant: source
+    type: alimentation
+    parametres: { gaz: "O2", pression_source: 411000.0 }
+    ports: [sortie]
+    position: { x: 0.0, y: 0.0 }
+  - identifiant: source
+    type: alimentation
+    parametres: { gaz: "AIR", pression_source: 101325.0 }
+    ports: [entree]
+    position: { x: 100.0, y: 0.0 }
+
+connexions:
+  - origine: { composant: source, port: sortie }
+    destination: { composant: source, port: entree }

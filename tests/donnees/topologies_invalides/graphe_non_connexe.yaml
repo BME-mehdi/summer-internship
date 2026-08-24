@@ -1,0 +1,30 @@
+# Topologie malformée : GRAPHE NON CONNEXE.
+# Le composant « isole » n'est relié à aucun autre.
+# Elle DOIT être rejetée avec un message nommant l'erreur (porte G1.3).
+
+metadonnees:
+  nom_machine: "Test — graphe non connexe"
+  version: "1.0"
+
+composants:
+  - identifiant: source
+    type: alimentation
+    parametres: { gaz: "O2", pression_source: 411000.0 }
+    ports: [sortie]
+    position: { x: 0.0, y: 0.0 }
+  - identifiant: puits
+    type: alimentation
+    parametres: { gaz: "AIR", pression_source: 101325.0 }
+    ports: [entree]
+    position: { x: 100.0, y: 0.0 }
+  - identifiant: isole
+    type: alimentation
+    parametres: { gaz: "N2O", pression_source: 411000.0 }
+    ports: [entree]
+    position: { x: 200.0, y: 0.0 }
+
+connexions:
+  - origine: { composant: source, port: sortie }
+    destination: { composant: puits, port: entree }
+  - origine: { composant: isole, port: entree }
+    destination: { composant: isole, port: entree }
