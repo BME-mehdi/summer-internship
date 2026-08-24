@@ -26,13 +26,13 @@ verifier: lint typage tests
 	@echo "Porte de vérification : OK"
 
 lint:
-	-$(UV) run ruff check respirateur ihm verification tests || $(PY) -m ruff check respirateur ihm verification tests
+	$(UV) run ruff check respirateur ihm verification tests
 
 typage:
-	-$(UV) run mypy respirateur || $(PY) -m mypy respirateur
+	$(UV) run mypy respirateur
 
 tests:
-	$(UV) run pytest || $(PY) -m pytest
+	$(UV) run pytest
 
 invariants:
 	@echo "Invariants continus vérifiés dans la suite de tests (M3+)."

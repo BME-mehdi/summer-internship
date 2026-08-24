@@ -2,7 +2,7 @@
 name = "respirateur-anesthesie"
 version = "1.0.0"
 description = "Poste de travail d'anesthésie virtuel — noyau physique, dispositif simulé, synoptique dynamique"
-readme = "docs/cahier-des-charges.md"
+readme = "README.md"
 requires-python = ">=3.12"
 authors = [{ name = "Équipe de simulation" }]
 license = { text = "Propriétaire — usage de recherche et d'enseignement" }
@@ -10,11 +10,11 @@ license = { text = "Propriétaire — usage de recherche et d'enseignement" }
 # ADR-005 : reproductibilité — toutes les versions sont épinglées exactement.
 # Aucune contrainte de version ouverte n'est admise dans ce projet.
 dependencies = [
-  "numpy==2.2.1",
-  "scipy==1.15.1",
-  "pyyaml==6.0.2",
-  "jsonschema==4.23.0",
-  "pyarrow==18.1.0",
+  "numpy==2.5.2",
+  "scipy==1.18.1",
+  "pyyaml==6.0.3",
+  "jsonschema==4.26.0",
+  "pyarrow==25.0.1",
 ]
 
 [project.optional-dependencies]
@@ -23,9 +23,9 @@ ihm = [
   "pyqtgraph==0.13.7",
 ]
 verif = [
-  "pytest==8.3.4",
-  "pytest-cov==6.0.0",
-  "hypothesis==6.123.2",
+  "pytest==9.1.1",
+  "pytest-cov==7.1.0",
+  "hypothesis==6.165.10",
   "mutmut==3.2.1",
 ]
 etudes = [
