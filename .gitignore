@@ -16,5 +16,10 @@ figures/
 traces/
 *.parquet
 docs/rapport/*.pdf
-# Le rapport Markdown est un artefact de compilation régénéré par `make rapport`.
-docs/rapport/*.md
+# Les documents compilés (rapport, mémoire) sont régénérés par `make rapport`
+# et `make memoire` : ce sont des artefacts, non des sources.
+docs/rapport/rapport.md
+docs/rapport/memoire.md
+# En revanche, le CORPS rédigé du mémoire est une source relue à la main : il
+# DOIT être versionné (le script d'assemblage ne fait que l'enrichir).
+!docs/rapport/memoire-corps.md
