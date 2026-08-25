@@ -44,6 +44,19 @@ class Soufflet(Composant):
         base.update({"volume": self.volume, "ascendant": self.ascendant})
         return base
 
+    def variante_idealisee(self) -> Soufflet:
+        """Soufflet idéal : sans fuite (§ 5.18)."""
+        ideal = Soufflet(
+            self.identifiant,
+            volume_max=self.volume_max,
+            compliance=self.compliance,
+            ascendant=self.ascendant,
+            fuite=0.0,
+        )
+        ideal.est_idealise = True
+        ideal.noeud_par_port = dict(self.noeud_par_port)
+        return ideal
+
 
 class BallonReservoir(Composant):
     """Ballon souple à compliance non linéaire (raidissement en surpression)."""
@@ -77,3 +90,23 @@ class BallonReservoir(Composant):
         base = super().variables_observables()
         base.update({"volume": self.volume, "volume_nominal": self.volume_nominal})
         return base
+
+    def variante_idealisee(self) -> BallonReservoir:
+        """Ballon idéal : compliance linéaire (raidissement neutralisé, § 5.18)."""
+        ideal = _BallonReservoirIdeal(
+            self.identifiant,
+            volume_nominal=self.volume_nominal,
+            compliance_non_lineaire=self.compliance_non_lineaire,
+        )
+        ideal.est_idealise = True
+        ideal.noeud_par_port = dict(self.noeud_par_port)
+        return ideal
+
+
+class _BallonReservoirIdeal(BallonReservoir):
+    """Variante idéale du ballon : compliance constante (pas de raidissement)."""
+
+    def compliance_locale(self, pression_relative: float) -> float:
+        """Compliance constante, indépendante de la pression (§ 5.18)."""
+        del pression_relative
+        return self.compliance_non_lineaire

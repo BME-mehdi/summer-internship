@@ -84,3 +84,20 @@ class EntrainementPiston(Composant):
             }
         )
         return base
+
+    def variante_idealisee(self) -> EntrainementPiston:
+        """Piston idéal : sans compliance interne, sans limite de vitesse (§ 5.18).
+
+        Support de la bissection d'idéalisation : un piston parfait impose
+        exactement le débit commandé.
+        """
+        ideal = EntrainementPiston(
+            self.identifiant,
+            course_max=self.course_max,
+            aire=self.aire,
+            compliance_interne=0.0,
+            vitesse_max=float("inf"),
+        )
+        ideal.est_idealise = True
+        ideal.noeud_par_port = dict(self.noeud_par_port)
+        return ideal

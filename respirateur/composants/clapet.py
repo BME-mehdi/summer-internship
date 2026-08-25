@@ -143,3 +143,16 @@ class ValveAPL(Composant):
             {"seuil_reglable": self.seuil_reglable, "mode_manuel": self.mode_manuel}
         )
         return base
+
+    def variante_idealisee(self) -> ValveAPL:
+        """Valve APL idéale : transition instantanée (lissage nul, § 5.18)."""
+        ideal = ValveAPL(
+            self.identifiant,
+            seuil_reglable=self.seuil_reglable,
+            mode_manuel=self.mode_manuel,
+            resistance_ouverte=self.resistance_ouverte,
+            constante_lissage=1.0e-9,
+        )
+        ideal.est_idealise = True
+        ideal.noeud_par_port = dict(self.noeud_par_port)
+        return ideal
