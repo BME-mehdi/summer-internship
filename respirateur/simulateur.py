@@ -53,15 +53,27 @@ class ReglagesVentilation:
 
 @dataclass
 class EtatVentilation:
-    """État instantané publié à chaque pas."""
+    """État instantané publié à chaque pas.
+
+    Le champ :attr:`debit` est le **débit patient** — celui qu'un capteur de
+    débit placé à la pièce en Y mesurerait : positif à l'insufflation, **négatif
+    à l'expiration**. Il est calculé à partir de la solution du réseau
+    (`(P_voies − P_alv)/R_i`), et non de la consigne d'actionneur, de sorte que
+    l'expiration passive apparaît bien dans la forme d'onde.
+
+    Les débits d'actionneur et de branche expiratoire sont exposés séparément
+    pour l'inspection et le transport de gaz.
+    """
 
     temps: float
     phase: PhaseCycle
     pression_alveolaire: float           # Pa relatif
     pression_voies: float                # Pa relatif
     volume_pulmonaire: float             # m³ au-dessus du repos
-    debit: float                         # m³·s⁻¹
+    debit: float                         # m³·s⁻¹ — débit patient (signé)
     position_piston: float               # m
+    debit_piston: float = 0.0            # m³·s⁻¹ — débit imposé par le piston
+    debit_expiratoire: float = 0.0       # m³·s⁻¹ — débit dans la branche expiratoire
 
 
 class SimulateurVentilation:
@@ -151,15 +163,27 @@ class SimulateurVentilation:
         self._x = sol.x
         self.temps += dt
 
-        p_alv_rel = sol.pression(1) - self.p_ref
+        p_voies_abs = sol.pression(0)
+        p_alv_abs = sol.pression(1)
+        p_alv_rel = p_alv_abs - self.p_ref
         repos = self.poumon.volume_repos if isinstance(self.poumon, PoumonRC) else self.poumon.a
         self._volume_pulmonaire = self.poumon.volume(p_alv_rel) - repos
+
+        # Débit **patient** : celui qui traverse la résistance inspiratoire vers
+        # l'alvéole. Positif à l'insufflation, négatif à l'expiration passive —
+        # c'est la grandeur qu'un capteur à la pièce en Y mesure réellement.
+        debit_patient = (p_voies_abs - p_alv_abs) / self._r_i.valeur
+        # Débit de la branche expiratoire (vers le nœud PEEP) : nul quand fermée.
+        debit_expiratoire = (p_voies_abs - sol.pression(2)) / self._r_e.valeur
+
         return EtatVentilation(
             temps=self.temps,
             phase=self._phase,
             pression_alveolaire=p_alv_rel,
-            pression_voies=sol.pression(0) - self.p_ref,
+            pression_voies=p_voies_abs - self.p_ref,
             volume_pulmonaire=self._volume_pulmonaire,
-            debit=debit,
+            debit=debit_patient,
             position_piston=self.piston.position,
+            debit_piston=debit,
+            debit_expiratoire=debit_expiratoire,
         )

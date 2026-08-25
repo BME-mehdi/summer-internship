@@ -43,6 +43,11 @@ class ModeleCapteur:
     periode_echantillonnage: float = 1.0e-2       # s (100 Hz par défaut)
     bits_can: int = 12
     pleine_echelle: float = 1.0                    # unité SI de la grandeur mesurée
+    #: Capteur **bipolaire** : la plage du CAN est [−pleine_echelle, +pleine_echelle]
+    #: au lieu de [0, +pleine_echelle]. Indispensable pour toute grandeur signée
+    #: (débit patient, qui est négatif à l'expiration) : sans cela, la
+    #: quantification écrase la moitié négative du signal.
+    bipolaire: bool = False
     ecart_type_bruit: float = 0.0                  # unité SI
     derive_offset: float = 0.0                     # unité SI (biais additif)
     derive_gain: float = 1.0                       # sans dimension (gain multiplicatif)
@@ -81,12 +86,22 @@ class ModeleCapteur:
 
     # ------------------------------------------------------------------
     def _quantifier(self, valeur: float) -> float:
-        """Quantifie sur ``bits_can`` bits sur l'intervalle [0, pleine_echelle]."""
+        """Quantifie sur ``bits_can`` bits.
+
+        Plage `[0, pleine_echelle]` par défaut ; `[−pleine_echelle,
+        +pleine_echelle]` si le capteur est déclaré :attr:`bipolaire` (un bit
+        sert alors de signe), ce qui préserve les grandeurs signées.
+        """
         if self.bits_can <= 0 or self.pleine_echelle <= 0.0:
             return valeur
-        niveaux = (1 << self.bits_can) - 1
-        pas = self.pleine_echelle / niveaux
-        borne = float(np.clip(valeur, 0.0, self.pleine_echelle))
+        if self.bipolaire:
+            niveaux = (1 << (self.bits_can - 1)) - 1
+            pas = self.pleine_echelle / niveaux
+            borne = float(np.clip(valeur, -self.pleine_echelle, self.pleine_echelle))
+        else:
+            niveaux = (1 << self.bits_can) - 1
+            pas = self.pleine_echelle / niveaux
+            borne = float(np.clip(valeur, 0.0, self.pleine_echelle))
         return round(borne / pas) * pas
 
     def _appliquer_retard_transport(self, t: float, valeur: float) -> float:
@@ -173,6 +188,9 @@ class CapteurDebitFilChaud(ModeleCapteur):
 
     pleine_echelle: float = 2.0e-3            # m³·s⁻¹ (~120 L/min)
     bits_can: int = 12
+    #: Le débit patient est **signé** (négatif à l'expiration) : le CAN est
+    #: bipolaire, sans quoi toute la phase expiratoire serait écrasée à zéro.
+    bipolaire: bool = True
     ecart_type_bruit: float = 5.0e-7          # m³·s⁻¹
     constante_temps: float = 4.0e-3           # s
     non_linearite: float = 0.15               # coefficient de courbure de King

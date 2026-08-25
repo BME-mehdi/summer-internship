@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import queue
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
@@ -120,12 +121,17 @@ class FilNoyau:
     ``pas`` est appelé avec ``(pont, temps)`` et retourne les grandeurs à
     publier ; il applique aussi les commandes drainées. Le fil s'arrête
     proprement sur :meth:`arreter`.
+
+    ``facteur_temps_reel`` cadence la boucle sur l'horloge murale : ``1.0``
+    exécute la simulation en temps réel (indispensable pour une IHM vivante),
+    ``0.0`` la fait défiler aussi vite que possible (mode calcul, tests).
     """
 
     pont: PontNoyau
     pas: Callable[[PontNoyau, float], dict[str, float]]
     dt: float = 1.0e-3
     periode_publication: float = 1.0 / 60.0
+    facteur_temps_reel: float = 0.0
     _fil: threading.Thread | None = field(default=None, init=False)
     _arret: threading.Event = field(default_factory=threading.Event, init=False)
 
@@ -139,7 +145,8 @@ class FilNoyau:
         t = 0.0
         prochaine_publication = 0.0
         n_pas = int(round(duree / self.dt))
-        for _ in range(n_pas):
+        debut = time.perf_counter()
+        for i in range(n_pas):
             if self._arret.is_set():
                 break
             grandeurs = self.pas(self.pont, t)
@@ -147,6 +154,13 @@ class FilNoyau:
                 self.pont.publier(t, grandeurs)
                 prochaine_publication += self.periode_publication
             t += self.dt
+            if self.facteur_temps_reel > 0.0:
+                # Cadence sur l'horloge murale : l'échéance du pas i est
+                # calculée depuis le début (pas d'accumulation d'erreur).
+                echeance = debut + (i + 1) * self.dt / self.facteur_temps_reel
+                retard = echeance - time.perf_counter()
+                if retard > 0.0:
+                    self._arret.wait(retard)
 
     def arreter(self) -> None:
         """Demande l'arrêt du fil et attend sa terminaison."""

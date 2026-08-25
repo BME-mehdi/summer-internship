@@ -52,6 +52,7 @@ validation contre données propriétaires (Fabius, Q2).
 |---|---|---|---|
 | Le solveur MNA reproduit les solutions analytiques de référence | N1 | `verification/analytique.py`, `tests/test_reseau.py` | vérifié |
 | La conservation de matière par espèce tient sur le long terme | N1 | `verification/invariants.py`, `tests/test_gaz.py` | vérifié |
+| Le débit patient affiché est signé (expiration négative) et le volume mesuré ne dérive pas | N1 | `respirateur/simulateur.py`, `tests/test_debit_signe.py` | vérifié |
 | Le débit ≥ 1000 pas/s CPU sans écran (EX-PERF-03) | N1 | `docs/conception/journal-performance.md` | vérifié (cas M2) |
 | La cinétique FA/FI suit le modèle d'Eger et l'effet du second gaz | N2 | `respirateur/physio/pharmaco.py`, `tests/test_chimie_m7.py` | validé littérature |
 | Les pressions de vapeur saturante suivent Antoine (sévo/desflurane) | N2 | `respirateur/composants/vaporisateur.py`, `tests/test_chimie_m7.py` | validé littérature |

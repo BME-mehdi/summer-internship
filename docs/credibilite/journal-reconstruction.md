@@ -16,6 +16,8 @@ cd respirateur-anesthesie
 uv sync --extra verif           # base + vérification (ruff, mypy, pytest, hypothesis)
 #   pour les études complètes (falsification CMA-ES, tracés) :
 uv sync --extra verif --extra etudes
+#   pour la fenêtre interactive (Qt) :
+uv sync --extra verif --extra ihm
 
 # 3. Porte de vérification principale
 make verifier                   # lint (ruff) + typage (mypy --strict) + tests (pytest)
@@ -26,11 +28,25 @@ make etudes                     # exécute etudes/ (03, altitude, 04–09, falsi
 # 5. Rapport (artefact de compilation du dépôt)
 make rapport                    # régénère docs/rapport/rapport.md depuis les études
 
-# 6. (optionnel) Test de mutation du noyau
+# 6. (optionnel) Fenêtre interactive — exige un affichage
+make demo                       # courbes temps réel, synoptique, commande du temps
+
+# 7. (optionnel) Test de mutation du noyau
 make mutation                   # nécessite le groupe verif (mutmut) ; sinon
                                 # verification/mutation.py fournit un moteur autonome
                                 # exercé par tests/test_mutation_m9.py
 ```
+
+Note : le groupe `verif` déclare désormais explicitement `ruff`, `mypy` et les
+stubs de types (`types-PyYAML`, `types-jsonschema`). Sans eux, `make verifier`
+échouait sur un dépôt fraîchement cloné alors que la porte était réputée verte —
+un défaut de reproductibilité corrigé.
+
+L'IHM est vérifiable **sans écran** : toute la logique de la fenêtre vit dans
+`ihm.application.ModeleFenetre` et est exercée par `tests/test_ihm_interactive.py`
+(pause, pas unique, pas de cycle, défilement arrière, couches, immuabilité des
+instantanés). Un contrôle de fumée Qt est possible sans affichage réel via
+`QT_QPA_PLATFORM=offscreen`.
 
 ## Déterminisme et reproductibilité
 

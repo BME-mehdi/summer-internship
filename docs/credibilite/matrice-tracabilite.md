@@ -12,8 +12,8 @@ exigence sans preuve apparaît explicitement comme **non vérifiée**, jamais om
 | EX-FONC-01 — MNA creuse, topologie donnée | test unitaire, revue | `respirateur/reseau/solveur.py`, `tests/test_reseau.py` | vérifié |
 | EX-FONC-02 — transport 6 espèces, flux amont, conservation | test unitaire, invariant | `respirateur/gaz/`, `tests/test_gaz.py`, `verification/invariants.py` | vérifié |
 | EX-FONC-03 — modes VC/VPC/PEEP/MAN selon § 5.11 | énumération exhaustive | `respirateur/dispositif/modes.py`, `verification/proprietes_modes.py` | vérifié (P1–P4) |
-| EX-FONC-04 — affichage à partir des signaux perçus | test d'architecture | `tests/test_architecture.py` | vérifié |
-| EX-FONC-05 — synoptique généré depuis la topologie | test, revue | `ihm/synoptique/scene.py`, `tests/test_synoptique_m6.py` | vérifié |
+| EX-FONC-04 — affichage à partir des signaux perçus | test d'architecture | `tests/test_architecture.py`, `tests/test_debit_signe.py` | vérifié |
+| EX-FONC-05 — synoptique généré depuis la topologie | test, revue | `ihm/synoptique/scene.py`, `tests/test_synoptique_m6.py`, `tests/test_ihm_interactive.py` | vérifié |
 | EX-FONC-06 — défaut injectable, instant de vérité enregistré | test unitaire | `respirateur/defauts/injecteur.py`, `tests/test_defauts_m8.py` | vérifié |
 | EX-FONC-07 — valeur affichée auditable jusqu'à l'équation | test, revue | `ihm/inspecteurs/inspecteur.py`, `tests/test_inspecteur_m6.py`, `tests/test_provenance_m6.py` | vérifié |
 

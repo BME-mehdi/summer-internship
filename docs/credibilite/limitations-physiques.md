@@ -23,6 +23,12 @@ transitoires d'ouverture/fermeture (claquement, oscillation) ne sont pas
 reproduits. Conséquence : la forme d'onde très fine autour des commutations de
 valve est idéalisée.
 
+Corollaire quantitatif : une branche « fermée » conserve une conductance
+résiduelle de 1e−9 m³·s⁻¹·Pa⁻¹. Sous une différence de pression de 30 cmH₂O, la
+fuite parasite est d'environ 3 µL·s⁻¹, soit ~1 ‰ du débit inspiratoire de
+pointe — négligeable, mais **non nulle** ; c'est le prix d'une topologie fixe
+sans `if` (ADR-002), et il est déclaré ici plutôt que masqué par un seuil.
+
 ## 3. Effets thermiques partiels
 
 La température est traitée de façon simplifiée : le vaporisateur par by-pass
