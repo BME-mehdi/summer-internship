@@ -51,7 +51,7 @@ def residu_conservation_espece(
     Doit valoir ~0 à la précision numérique pour un système conservatif.
     """
     accumulation = moles_finales - moles_initiales
-    return entrees - sorties - accumulation
+    return np.asarray(entrees - sorties - accumulation, dtype=float)
 
 
 @dataclass

@@ -20,6 +20,7 @@ import io
 from contextlib import redirect_stdout
 from datetime import UTC, datetime
 from pathlib import Path
+from types import ModuleType
 
 from etudes import (
     etude_03_commande,
@@ -57,7 +58,7 @@ DOCS_CREDIBILITE = (
 )
 
 
-def _capturer(etude) -> str:
+def _capturer(etude: ModuleType) -> str:
     """Exécute ``etude.main()`` et capture sa sortie texte (figure du rapport)."""
     tampon = io.StringIO()
     with redirect_stdout(tampon):

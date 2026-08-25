@@ -280,8 +280,8 @@ def lancer(duree: float = 600.0) -> int:
     un code non nul, sans lever — l'IHM est optionnelle (groupe ``ihm``).
     """
     try:
-        import pyqtgraph as pg  # type: ignore[import-untyped]
-        from PySide6 import QtCore, QtWidgets  # type: ignore[import-not-found]
+        import pyqtgraph as pg
+        from PySide6 import QtCore, QtWidgets
     except ImportError:
         print(
             "IHM indisponible : installez le groupe « ihm » "

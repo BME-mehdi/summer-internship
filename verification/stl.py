@@ -127,9 +127,12 @@ class Conjonction(Formule):
     psi: Formule
 
     def robustesse_trace(self, trace: Trace) -> np.ndarray:
-        return np.minimum(
-            self.phi.robustesse_trace(trace), self.psi.robustesse_trace(trace)
-        ).astype(float)
+        return np.asarray(
+            np.minimum(
+                self.phi.robustesse_trace(trace), self.psi.robustesse_trace(trace)
+            ),
+            dtype=float,
+        )
 
 
 @dataclass(frozen=True)
@@ -140,9 +143,12 @@ class Disjonction(Formule):
     psi: Formule
 
     def robustesse_trace(self, trace: Trace) -> np.ndarray:
-        return np.maximum(
-            self.phi.robustesse_trace(trace), self.psi.robustesse_trace(trace)
-        ).astype(float)
+        return np.asarray(
+            np.maximum(
+                self.phi.robustesse_trace(trace), self.psi.robustesse_trace(trace)
+            ),
+            dtype=float,
+        )
 
 
 def _indices_fenetre(

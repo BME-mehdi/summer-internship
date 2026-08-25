@@ -42,15 +42,17 @@ class EspaceRecherche:
 
     def clip(self, x: np.ndarray) -> np.ndarray:
         """Projette un vecteur dans les bornes."""
-        return np.clip(x, self.bornes_min, self.bornes_max).astype(float)
+        return np.asarray(np.clip(x, self.bornes_min, self.bornes_max), dtype=float)
 
     def centre(self) -> np.ndarray:
         """Centre de l'espace (point de départ)."""
-        return ((np.asarray(self.bornes_min) + np.asarray(self.bornes_max)) / 2.0).astype(float)
+        milieu = (np.asarray(self.bornes_min) + np.asarray(self.bornes_max)) / 2.0
+        return np.asarray(milieu, dtype=float)
 
     def echelle(self) -> np.ndarray:
         """Demi-étendue par dimension (pour l'échelle de recherche)."""
-        return ((np.asarray(self.bornes_max) - np.asarray(self.bornes_min)) / 2.0).astype(float)
+        demi = (np.asarray(self.bornes_max) - np.asarray(self.bornes_min)) / 2.0
+        return np.asarray(demi, dtype=float)
 
     def vers_dict(self, x: np.ndarray) -> dict[str, float]:
         """Traduit un vecteur en dictionnaire nom → valeur."""

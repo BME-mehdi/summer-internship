@@ -16,6 +16,7 @@ Exécution : ``python -m etudes.etude_09_sensibilite``.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -108,7 +109,10 @@ class RapportSensibilite:
 
 
 def _construire_surrogat(
-    fonction, parametres, n_plan: int, graine: int
+    fonction: Callable[[dict[str, float]], float],
+    parametres: Sequence[Parametre],
+    n_plan: int,
+    graine: int,
 ) -> SurrogatProcessusGaussien:
     """Ajuste un surrogat GP sur un plan d'expérience aléatoire."""
     rng = np.random.default_rng(graine)
@@ -125,8 +129,8 @@ def _construire_surrogat(
 
 def analyser(
     sortie: str,
-    fonction,
-    parametres,
+    fonction: Callable[[dict[str, float]], float],
+    parametres: Sequence[Parametre],
     n_plan: int = 40,
     n_mc: int = 1024,
     n_sobol: int = 512,

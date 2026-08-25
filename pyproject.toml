@@ -62,7 +62,9 @@ warn_unused_ignores = true
 disallow_untyped_defs = true
 disallow_any_generics = true
 no_implicit_optional = true
-files = ["respirateur"]
+# La porte de typage couvre **tout** le code source, non le seul noyau : un
+# module de vérification mal typé affaiblirait la preuve qu'il est censé porter.
+files = ["respirateur", "verification", "ihm", "bancs", "etudes"]
 
 [[tool.mypy.overrides]]
 module = ["scipy.*"]
@@ -70,6 +72,17 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["pyarrow.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Qt et pyqtgraph appartiennent au groupe optionnel `ihm` : le typage DOIT
+# rester exécutable sans eux (sinon la porte dépendrait de l'environnement).
+module = ["PySide6.*", "pyqtgraph.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# `cma` appartient au groupe optionnel `etudes` (repli par recuit simulé sinon).
+module = ["cma.*", "matplotlib.*", "mpl_toolkits.*"]
 ignore_missing_imports = true
 
 [tool.ruff]

@@ -28,7 +28,7 @@ def construire_scene_qt(
     peuplées. Nécessite le groupe ``ihm``.
     """
     try:
-        from PySide6 import QtGui, QtWidgets  # type: ignore[import-not-found]
+        from PySide6 import QtGui, QtWidgets
     except ImportError as exc:  # pragma: no cover - dépend du groupe ihm
         raise ImportError(
             "PySide6 requis pour la vue Qt (installez le groupe « ihm »)."
@@ -63,7 +63,7 @@ def appliquer_decoration_debit(
     decoration: DecorationCouche,
 ) -> None:
     """Applique l'épaisseur ∝ débit à une ligne Qt (couche pneumatique)."""
-    from PySide6 import QtCore, QtGui  # type: ignore[import-not-found]
+    from PySide6 import QtCore, QtGui
 
     stylo = QtGui.QPen(QtGui.QColor(30, 90, 200))
     stylo.setWidthF(decoration.epaisseur(debit))

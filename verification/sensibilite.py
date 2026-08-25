@@ -162,7 +162,7 @@ class SurrogatProcessusGaussien:
         bornes_min = np.array([p.minimum for p in self.parametres])
         bornes_max = np.array([p.maximum for p in self.parametres])
         etendue = np.where(bornes_max > bornes_min, bornes_max - bornes_min, 1.0)
-        return (points - bornes_min) / etendue
+        return np.asarray((points - bornes_min) / etendue, dtype=float)
 
     def _noyau(self, xa: np.ndarray, xb: np.ndarray) -> np.ndarray:
         d2 = (
@@ -171,7 +171,8 @@ class SurrogatProcessusGaussien:
             - 2.0 * xa @ xb.T
         )
         d2 = np.maximum(d2, 0.0)
-        return self.variance_signal * np.exp(-d2 / (2.0 * self.longueur**2))
+        noyau = self.variance_signal * np.exp(-d2 / (2.0 * self.longueur**2))
+        return np.asarray(noyau, dtype=float)
 
     def ajuster(self, points: np.ndarray, valeurs: np.ndarray) -> SurrogatProcessusGaussien:
         """Entraîne le GP sur un plan d'expérience (points × valeurs)."""

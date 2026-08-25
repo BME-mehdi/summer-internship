@@ -26,7 +26,7 @@ verifier: lint typage tests
 	@echo "Porte de vérification : OK"
 
 lint:
-	$(UV) run ruff check respirateur ihm bancs verification tests
+	$(UV) run ruff check respirateur ihm bancs verification tests etudes
 
 typage:
 	$(UV) run mypy respirateur
