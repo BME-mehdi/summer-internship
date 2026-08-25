@@ -29,8 +29,10 @@ pression_atmospherique_reference:
   unite: "Pa"
   incertitude: 0.0
   distribution: deterministe
-  source: "CGPM 1954 — atmosphère normale"
+  source: "CGPM 1954 — atmosphère normale, 101 325 Pa exactement"
   statut: valide_litterature
+  references:
+    - cgpm_1954_atmosphere
 
 # ==========================================================================
 # Cohorte virtuelle (M11) — compliance et résistance respiratoires par

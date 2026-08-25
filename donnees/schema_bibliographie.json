@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://respirateur-anesthesie/schema/bibliographie.json",
+  "title": "Schéma de la bibliographie citable",
+  "description": "Chaque référence bibliographique DOIT porter des auteurs, un titre, une année, une nature de source et au moins un identifiant pérenne (DOI, PMID ou ISBN).",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["auteurs", "titre", "annee", "nature"],
+    "additionalProperties": false,
+    "properties": {
+      "auteurs": {
+        "description": "Auteurs au format « Nom AB, Nom CD » ou nom d'organisme.",
+        "type": "string",
+        "minLength": 3
+      },
+      "titre": {
+        "type": "string",
+        "minLength": 5
+      },
+      "publication": {
+        "description": "Revue, éditeur ou organisme de publication.",
+        "type": "string"
+      },
+      "annee": {
+        "type": "integer",
+        "minimum": 1850,
+        "maximum": 2100
+      },
+      "volume": {
+        "type": "string"
+      },
+      "pages": {
+        "type": "string"
+      },
+      "doi": {
+        "description": "Identifiant d'objet numérique, sans préfixe https://doi.org/.",
+        "type": "string",
+        "pattern": "^10\\.[0-9]{4,9}/[-._;()/:a-zA-Z0-9]+$"
+      },
+      "pmid": {
+        "description": "Identifiant PubMed, utilisé quand le DOI hérité n'a pu être vérifié caractère par caractère.",
+        "type": "string",
+        "pattern": "^[0-9]{1,9}$"
+      },
+      "isbn": {
+        "description": "ISBN-13 pour les monographies dépourvues de DOI.",
+        "type": "string",
+        "pattern": "^[0-9]{3}-[0-9]{10}$"
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "nature": {
+        "description": "Nature de la source, déterminante pour le niveau de preuve : mesure primaire, revue/synthèse, monographie fabricant, norme ou rapport d'organisme.",
+        "type": "string",
+        "enum": [
+          "primaire",
+          "revue",
+          "monographie_fabricant",
+          "ouvrage",
+          "norme",
+          "rapport_organisme"
+        ]
+      },
+      "commentaire": {
+        "type": "string"
+      }
+    },
+    "anyOf": [
+      { "required": ["doi"] },
+      { "required": ["pmid"] },
+      { "required": ["isbn"] },
+      { "required": ["url"] }
+    ]
+  }
+}

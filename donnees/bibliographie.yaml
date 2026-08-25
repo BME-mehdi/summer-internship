@@ -1,0 +1,414 @@
+# Bibliographie citable du projet (§ 3.4, niveau de preuve N2).
+#
+# Chaque entrée porte un identifiant pérenne : DOI vérifié, ou PMID lorsque le
+# DOI hérité (articles Lippincott des années 1980-1990) n'a pas pu être vérifié
+# caractère par caractère, ou ISBN pour une monographie. Un DOI inventé serait
+# pire que l'absence de citation : la règle du projet est donc de rétrograder
+# vers le PMID plutôt que de deviner.
+#
+# Le champ `nature` conditionne le niveau de preuve atteignable :
+#   primaire              → mesure originale, seule à autoriser `valide_litterature`
+#   revue                 → synthèse, acceptable pour une valeur consensuelle
+#   monographie_fabricant → notice ou monographie USP : valide_manuel au mieux
+#   ouvrage               → traité de référence, sans DOI
+#   norme                 → texte normatif (souvent payant : voir plan-vv.md)
+#   rapport_organisme     → rapport institutionnel (GIEC, agence)
+#
+# Structure imposée par donnees/schema_bibliographie.json.
+# Les paramètres de donnees/*.yaml renvoient ici par leur champ `references`.
+
+# ==========================================================================
+# Coefficients de partage
+# ==========================================================================
+
+strum_eger_1987_sevoflurane:
+  auteurs: "Strum DP, Eger EI 2nd"
+  titre: "Partition coefficients for sevoflurane in human blood, saline, and olive oil"
+  publication: "Anesthesia & Analgesia"
+  annee: 1987
+  volume: "66(7)"
+  pages: "654-656"
+  pmid: "3605675"
+  nature: primaire
+  commentaire: >-
+    Mesure primaire : sang/gaz 0,63-0,69 ; huile d'olive/gaz 47,2 ± 2,7.
+    DOI hérité non vérifiable caractère par caractère — PMID retenu.
+
+eger_1987_desflurane:
+  auteurs: "Eger EI 2nd"
+  titre: "Partition coefficients of I-653 in human blood, saline, and olive oil"
+  publication: "Anesthesia & Analgesia"
+  annee: 1987
+  volume: "66(10)"
+  pages: "971-973"
+  pmid: "3631593"
+  nature: primaire
+  commentaire: >-
+    « I-653 » désigne le desflurane avant sa dénomination commune. Mesure
+    primaire : sang/gaz 0,42 ; huile/gaz 18,7.
+
+esper_2015_partage:
+  auteurs: "Esper T, Wehner M, Meinecke C-D, Rueffert H"
+  titre: >-
+    Blood/Gas Partition Coefficients for Isoflurane, Sevoflurane, and
+    Desflurane in a Clinically Relevant Patient Population
+  publication: "Anesthesia & Analgesia"
+  annee: 2015
+  volume: "120(1)"
+  pages: "45-50"
+  doi: "10.1213/ANE.0000000000000516"
+  nature: primaire
+  commentaire: >-
+    Remesure moderne en population élargie : sévoflurane 0,74 et desflurane
+    0,57, sensiblement au-dessus des valeurs historiques. Cet écart est traité
+    comme incertitude d'entrée (U_entrée) et non arbitré en faveur d'une source.
+
+# ==========================================================================
+# MAC (concentration alvéolaire minimale)
+# ==========================================================================
+
+katoh_ikeda_1987_mac_sevoflurane:
+  auteurs: "Katoh T, Ikeda K"
+  titre: "The minimum alveolar concentration (MAC) of sevoflurane in humans"
+  publication: "Anesthesiology"
+  annee: 1987
+  volume: "66(3)"
+  pages: "301-303"
+  doi: "10.1097/00000542-198703000-00006"
+  nature: primaire
+  commentaire: "MAC = 1,71 % (adultes japonais)."
+
+scheller_1988_mac_sevoflurane:
+  auteurs: "Scheller MS, Saidman LJ, Partridge BL"
+  titre: "MAC of sevoflurane in humans and the New Zealand white rabbit"
+  publication: "Canadian Journal of Anaesthesia"
+  annee: 1988
+  volume: "35(2)"
+  pages: "153-156"
+  doi: "10.1007/BF03010656"
+  nature: primaire
+  commentaire: >-
+    MAC = 2,05 % sur 20 adultes chirurgicaux : c'est la source de la valeur
+    ~2,0-2,1 % retenue. L'écart avec Katoh & Ikeda (1,71 %) est une dispersion
+    de population réelle, portée dans l'incertitude.
+
+rampil_1991_mac_desflurane:
+  auteurs: "Rampil IJ, Lockhart SH, Zwass MS, et al."
+  titre: >-
+    Clinical characteristics of desflurane in surgical patients: minimum
+    alveolar concentration
+  publication: "Anesthesiology"
+  annee: 1991
+  volume: "74(3)"
+  pages: "429-433"
+  pmid: "2001020"
+  nature: primaire
+  commentaire: >-
+    Détermination primaire de la MAC humaine du desflurane (6,0 %). Le radical
+    de DOI hérité de ce numéro de mars 1991 est ambigu entre plusieurs articles :
+    le PMID est retenu comme identifiant autoritatif.
+
+hornbein_1982_mac_n2o:
+  auteurs: "Hornbein TF, Eger EI 2nd, Winter PM, Smith G, Gregory D, Cullen SC"
+  titre: "The minimum alveolar concentration of nitrous oxide in man"
+  publication: "Anesthesia & Analgesia"
+  annee: 1982
+  volume: "61(7)"
+  pages: "553-556"
+  doi: "10.1213/00000539-198207000-00001"
+  nature: primaire
+  commentaire: "MAC N₂O = 104 % : supérieure à 1 atm, d'où l'usage en adjuvant seul."
+
+# ==========================================================================
+# Cinétique de captation (FA/FI)
+# ==========================================================================
+
+eger_1974_uptake:
+  auteurs: "Eger EI 2nd"
+  titre: "Anesthetic Uptake and Action"
+  publication: "Williams & Wilkins, Baltimore"
+  annee: 1974
+  isbn: "978-0683027716"
+  nature: ouvrage
+  commentaire: >-
+    Référence canonique du modèle de captation multicompartimental. Monographie :
+    aucun DOI n'existe.
+
+yasuda_1991_sevoflurane_isoflurane:
+  auteurs: "Yasuda N, Eger EI 2nd, Lockhart SH, et al."
+  titre: "Comparison of kinetics of sevoflurane and isoflurane in humans"
+  publication: "Anesthesia & Analgesia"
+  annee: 1991
+  volume: "72(3)"
+  pages: "316-324"
+  doi: "10.1213/00000539-199103000-00007"
+  nature: primaire
+  commentaire: >-
+    Jeu de données FA/FI primaire pour le sévoflurane ; confirme aussi le
+    coefficient sang/gaz 0,65 (ET 0,05) in vivo.
+
+yasuda_1991_desflurane:
+  auteurs: "Yasuda N, Lockhart SH, Eger EI 2nd, et al."
+  titre: "Kinetics of desflurane, isoflurane, and halothane in humans"
+  publication: "Anesthesiology"
+  annee: 1991
+  volume: "74(3)"
+  pages: "489-498"
+  doi: "10.1097/00000542-199103000-00017"
+  nature: primaire
+  commentaire: "Jeu de données FA/FI primaire pour le desflurane."
+
+epstein_1964_second_gaz:
+  auteurs: "Epstein RM, Rackow H, Salanitre E, Wolf GL"
+  titre: >-
+    Influence of the concentration effect on the uptake of anesthetic mixtures:
+    the second gas effect
+  publication: "Anesthesiology"
+  annee: 1964
+  volume: "25"
+  pages: "364-371"
+  doi: "10.1097/00000542-196405000-00013"
+  nature: primaire
+  commentaire: >-
+    Description fondatrice de l'effet du second gaz. Volume et pagination
+    solidement attestés ; le radical de DOI n'a pu être vérifié caractère par
+    caractère et reste donc à confirmer.
+
+korman_2018_second_gaz:
+  auteurs: "Korman B, Dash RK, Peyton PJ"
+  titre: >-
+    Can Mathematical Modeling Explain the Measured Magnitude of the Second Gas
+    Effect?
+  publication: "Anesthesia & Analgesia"
+  annee: 2018
+  doi: "10.1213/ANE.0000000000002500"
+  nature: revue
+  commentaire: >-
+    Confrontation modèle/mesure de l'effet du second gaz : référence directement
+    pertinente pour un simulateur, car elle discute ce qu'un modèle
+    compartimental peut ou non reproduire.
+
+# ==========================================================================
+# Empreinte climatique
+# ==========================================================================
+
+ryan_nielsen_2010_prg:
+  auteurs: "Ryan SM, Nielsen CJ"
+  titre: "Global Warming Potential of Inhaled Anesthetics: Application to Clinical Use"
+  publication: "Anesthesia & Analgesia"
+  annee: 2010
+  volume: "111(1)"
+  pages: "92-98"
+  doi: "10.1213/ANE.0b013e3181e058d7"
+  nature: primaire
+  commentaire: >-
+    Source des PRG100 retenus : desflurane 2540, isoflurane 510,
+    sévoflurane 130.
+
+sulbaek_andersen_2010_climat:
+  auteurs: >-
+    Sulbaek Andersen MP, Sander SP, Nielsen OJ, Wagner DS, Sanford TJ Jr,
+    Wallington TJ
+  titre: "Inhalation anaesthetics and climate change"
+  publication: "British Journal of Anaesthesia"
+  annee: 2010
+  volume: "105(6)"
+  pages: "760-766"
+  doi: "10.1093/bja/aeq259"
+  nature: primaire
+  commentaire: "Volet chimie atmosphérique, complémentaire de Ryan & Nielsen."
+
+sulbaek_andersen_2023_revision:
+  auteurs: "Sulbaek Andersen MP, et al."
+  titre: "Assessing the impact on global climate from general anaesthetic gases"
+  publication: "The Lancet Planetary Health"
+  annee: 2023
+  doi: "10.1016/S2542-5196(23)00084-0"
+  nature: primaire
+  commentaire: >-
+    Révision à la hausse du PRG du sévoflurane. Le projet conserve la valeur de
+    Ryan & Nielsen pour la comparabilité avec la littérature clinique existante,
+    et déclare cet écart plutôt que de le masquer.
+
+giec_ar5_2013:
+  auteurs: "Myhre G, Shindell D, et al. (GIEC)"
+  titre: >-
+    Anthropogenic and Natural Radiative Forcing. In: Climate Change 2013 —
+    The Physical Science Basis (AR5, WG1), chapitre 8, tableau 8.7
+  publication: "Cambridge University Press"
+  annee: 2013
+  doi: "10.1017/CBO9781107415324"
+  nature: revue
+  commentaire: >-
+    PRG100 du N₂O = 265. Le chapitre 8 de l'AR5 est une **synthèse** de la
+    littérature primaire sur le forçage radiatif (d'où la nature `revue`), et non
+    une mesure originale. AR4 donne 298 et AR6 donne 273 : la génération de
+    rapport DOIT être citée avec la valeur, sans quoi le chiffre est ambigu.
+
+# ==========================================================================
+# Propriétés physiques (tension de vapeur, masse volumique)
+# ==========================================================================
+
+nahrwold_1973_antoine:
+  auteurs: "Nahrwold ML, Archer P, Cohen PJ"
+  titre: "Application of the Antoine equation to anesthetic vapor pressure data"
+  publication: "Anesthesia & Analgesia"
+  annee: 1973
+  volume: "52(5)"
+  pages: "866-867"
+  pmid: "4738215"
+  nature: primaire
+  commentaire: >-
+    Fournit la **méthode** (équation d'Antoine appliquée aux anesthésiques),
+    pour des agents plus anciens. Aucune source primaire publiant des
+    coefficients A/B/C pour le sévoflurane ou le desflurane n'a été trouvée.
+
+rodgers_hill_1978_antoine:
+  auteurs: "Rodgers RC, Hill GE"
+  titre: >-
+    Equations for vapour pressure versus temperature: derivation and use of the
+    Antoine equation
+  publication: "British Journal of Anaesthesia"
+  annee: 1978
+  volume: "50(5)"
+  pages: "415-424"
+  doi: "10.1093/bja/50.5.415"
+  nature: primaire
+  commentaire: "Dérivation et usage pratique de l'équation d'Antoine."
+
+monographie_sevoflurane:
+  auteurs: "Fabricant (monographie USP, étiquetage FDA)"
+  titre: "Sevoflurane (Ultane) — monographie produit : tension de vapeur, densité"
+  publication: "DailyMed / U.S. FDA"
+  annee: 2023
+  url: "https://dailymed.nlm.nih.gov/dailymed/"
+  nature: monographie_fabricant
+  commentaire: >-
+    Tension de vapeur 157 mmHg à 20 °C, 197 mmHg à 25 °C ; densité 1,520-1,525
+    à 20 °C. Source secondaire : ne peut fonder qu'un statut `valide_manuel`.
+
+monographie_desflurane:
+  auteurs: "Fabricant (monographie produit)"
+  titre: "Desflurane (Suprane) — monographie produit : tension de vapeur, densité"
+  publication: "Notice fabricant"
+  annee: 2023
+  url: "https://dailymed.nlm.nih.gov/dailymed/"
+  nature: monographie_fabricant
+  commentaire: >-
+    Tension de vapeur 669 mmHg à 20 °C (certaines sources 681 mmHg), d'où le
+    vaporisateur chauffé. Source secondaire.
+
+laster_1994_densites:
+  auteurs: "Laster MJ, Fang Z, Eger EI 2nd"
+  titre: >-
+    Specific gravities of desflurane, enflurane, halothane, isoflurane, and
+    sevoflurane
+  publication: "Anesthesia & Analgesia"
+  annee: 1994
+  volume: "78(6)"
+  pages: "1152-1153"
+  pmid: "8198275"
+  nature: primaire
+  commentaire: >-
+    Mesure primaire à 20 °C : desflurane 1,4651 ± 0,0004 g·mL⁻¹ ;
+    sévoflurane ≈ 1,505 g·mL⁻¹.
+
+pubchem_sevoflurane:
+  auteurs: "PubChem (NCBI)"
+  titre: "Sevoflurane, CID 5206 — masse molaire"
+  publication: "National Library of Medicine"
+  annee: 2024
+  url: "https://pubchem.ncbi.nlm.nih.gov/compound/5206"
+  nature: rapport_organisme
+
+pubchem_desflurane:
+  auteurs: "PubChem (NCBI)"
+  titre: "Desflurane, CID 42113 — masse molaire"
+  publication: "National Library of Medicine"
+  annee: 2024
+  url: "https://pubchem.ncbi.nlm.nih.gov/compound/42113"
+  nature: rapport_organisme
+
+pubchem_n2o:
+  auteurs: "PubChem (NCBI)"
+  titre: "Nitrous oxide, CID 948 — masse molaire"
+  publication: "National Library of Medicine"
+  annee: 2024
+  url: "https://pubchem.ncbi.nlm.nih.gov/compound/948"
+  nature: rapport_organisme
+
+cgpm_1954_atmosphere:
+  auteurs: "Conférence générale des poids et mesures (CGPM), 10ᵉ session"
+  titre: "Définition de l'atmosphère normale (101 325 Pa)"
+  publication: "BIPM"
+  annee: 1954
+  url: "https://www.bipm.org/en/committees/cg/cgpm/10-1954"
+  nature: norme
+
+# ==========================================================================
+# Absorbant de CO₂ et produits de dégradation
+# ==========================================================================
+
+yamakage_2009_absorbants:
+  auteurs: "Yamakage M, Yamada S, et al."
+  titre: "Performance of four carbon dioxide absorbents in experimental and clinical settings"
+  publication: "Anaesthesia"
+  annee: 2009
+  volume: "64(3)"
+  pages: "287-292"
+  doi: "10.1111/j.1365-2044.2008.05759.x"
+  nature: primaire
+  commentaire: >-
+    Donne le maximum théorique de 26 L CO₂ par 100 g de chaux sodée. Ce maximum
+    est stœchiométrique : la capacité utile en usage est inférieure, d'où le
+    statut `a_verifier` conservé pour la valeur du modèle.
+
+frink_1992_compose_a:
+  auteurs: "Frink EJ Jr, Malan TP, Morgan SE, Brown EA, Malcomson M, Brown BR Jr"
+  titre: >-
+    Quantification of the degradation products of sevoflurane in two CO2
+    absorbants during low-flow anesthesia in surgical patients
+  publication: "Anesthesiology"
+  annee: 1992
+  volume: "77(6)"
+  pages: "1064-1069"
+  doi: "10.1097/00000542-199212000-00003"
+  nature: primaire
+
+bito_ikeda_1994_circuit_ferme:
+  auteurs: "Bito H, Ikeda K"
+  titre: >-
+    Closed-circuit anesthesia with sevoflurane in humans: effects on renal and
+    hepatic function and concentrations of breakdown products with soda lime
+  publication: "Anesthesiology"
+  annee: 1994
+  volume: "80(1)"
+  pages: "71-76"
+  doi: "10.1097/00000542-199401000-00014"
+  nature: primaire
+  commentaire: "Composé A maximal ≈ 19,5 ± 5,4 ppm en circuit fermé."
+
+fang_1995_monoxyde_carbone:
+  auteurs: "Fang ZX, Eger EI 2nd, Laster MJ, Chortkoff BS, Kandel L, Ionescu P"
+  titre: >-
+    Carbon monoxide production from degradation of desflurane, enflurane,
+    isoflurane, halothane, and sevoflurane by soda lime and Baralyme
+  publication: "Anesthesia & Analgesia"
+  annee: 1995
+  volume: "80(6)"
+  pages: "1187-1193"
+  pmid: "7762850"
+  nature: primaire
+  commentaire: >-
+    Source primaire de la production de CO par absorbant desséché. DOI hérité
+    non vérifié : PMID retenu.
+
+keijzer_2005_monoxyde_carbone:
+  auteurs: "Keijzer C, Perez RSGM, de Lange JJ"
+  titre: "Carbon monoxide production from five volatile anesthetics in dry sodalime"
+  publication: "BMC Anesthesiology"
+  annee: 2005
+  volume: "5"
+  pages: "6"
+  doi: "10.1186/1471-2253-5-6"
+  nature: primaire

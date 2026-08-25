@@ -19,23 +19,32 @@ sevoflurane_masse_molaire:
   incertitude: 0.01e-3
   distribution: deterministe
   source: "Notice technique sévoflurane ; PubChem CID 5206"
-  statut: valide_litterature
+  statut: valide_manuel
+  references:
+    - pubchem_sevoflurane
 
 sevoflurane_pression_vapeur_20c:
   valeur: 21300.0            # ~157 mmHg à 20 °C
   unite: "Pa"
   incertitude: 500.0
   distribution: normale
-  source: "Monographie sévoflurane — à confirmer sur notice fabricant"
-  statut: a_verifier
+  source: "Monographie produit : 157 mmHg à 20 °C (source secondaire)"
+  statut: valide_manuel
+  references:
+    - monographie_sevoflurane
+    - nahrwold_1973_antoine
 
 sevoflurane_partage_sang_gaz:
   valeur: 0.65
   unite: "sans_dimension"
   incertitude: 0.05
   distribution: normale
-  source: "Eger, Anesthesia & Analgesia — valeur classique"
+  source: "Strum & Eger 1987 (mesure primaire) ; Yasuda 1991 in vivo"
   statut: valide_litterature
+  references:
+    - strum_eger_1987_sevoflurane
+    - yasuda_1991_sevoflurane_isoflurane
+    - esper_2015_partage
 
 sevoflurane_partage_tissu_sang:
   valeur: 1.7
@@ -50,8 +59,11 @@ sevoflurane_mac:
   unite: "fraction"
   incertitude: 0.002
   distribution: normale
-  source: "Valeur MAC adulte classique"
+  source: "Scheller 1988 : MAC 2,05 % ; Katoh & Ikeda 1987 : 1,71 %"
   statut: valide_litterature
+  references:
+    - scheller_1988_mac_sevoflurane
+    - katoh_ikeda_1987_mac_sevoflurane
 
 sevoflurane_chaleur_vaporisation:
   valeur: 32500.0
@@ -68,23 +80,32 @@ desflurane_masse_molaire:
   incertitude: 0.01e-3
   distribution: deterministe
   source: "PubChem CID 42113"
-  statut: valide_litterature
+  statut: valide_manuel
+  references:
+    - pubchem_desflurane
 
 desflurane_pression_vapeur_20c:
   valeur: 89900.0           # ~669 mmHg à 20 °C (proche de l'ébullition)
   unite: "Pa"
   incertitude: 2000.0
   distribution: normale
-  source: "Monographie desflurane — vaporisateur chauffé requis"
-  statut: valide_litterature
+  source: "Monographie produit : 669 mmHg à 20 °C (source secondaire)"
+  statut: valide_manuel
+  references:
+    - monographie_desflurane
+    - nahrwold_1973_antoine
 
 desflurane_partage_sang_gaz:
   valeur: 0.42
   unite: "sans_dimension"
   incertitude: 0.03
   distribution: normale
-  source: "Eger — valeur classique (agent le moins soluble)"
+  source: "Eger 1987 (mesure primaire du I-653)"
   statut: valide_litterature
+  references:
+    - eger_1987_desflurane
+    - yasuda_1991_desflurane
+    - esper_2015_partage
 
 desflurane_partage_tissu_sang:
   valeur: 1.3
@@ -99,8 +120,10 @@ desflurane_mac:
   unite: "fraction"
   incertitude: 0.004
   distribution: normale
-  source: "Valeur MAC adulte classique"
+  source: "Rampil 1991 : MAC 6,0 % (détermination primaire)"
   statut: valide_litterature
+  references:
+    - rampil_1991_mac_desflurane
 
 desflurane_chaleur_vaporisation:
   valeur: 28000.0
@@ -117,23 +140,29 @@ n2o_masse_molaire:
   incertitude: 0.001e-3
   distribution: deterministe
   source: "PubChem CID 948"
-  statut: valide_litterature
+  statut: valide_manuel
+  references:
+    - pubchem_n2o
 
 n2o_partage_sang_gaz:
   valeur: 0.47
   unite: "sans_dimension"
   incertitude: 0.03
   distribution: normale
-  source: "Eger — valeur classique"
-  statut: valide_litterature
+  source: "Littérature classique de la captation (Eger)"
+  statut: valide_manuel
+  references:
+    - eger_1974_uptake
 
 n2o_mac:
   valeur: 1.04            # 104 % à 1 atm (MAC > 1 : nécessite hyperbarie)
   unite: "fraction"
   incertitude: 0.05
   distribution: normale
-  source: "Valeur MAC classique du N₂O"
+  source: "Hornbein 1982 : MAC 104 % (mesure primaire)"
   statut: valide_litterature
+  references:
+    - hornbein_1982_mac_n2o
 
 # -- Consommation, coût et empreinte carbone (M10) -------------------------
 # Masse volumique du liquide anesthésique (pour convertir moles/volume gazeux
@@ -143,16 +172,21 @@ sevoflurane_masse_volumique_liquide:
   unite: "kg/m^3"
   incertitude: 10.0
   distribution: normale
-  source: "Notice sévoflurane — densité du liquide à 20 °C"
+  source: "Laster 1994 (mesure primaire) ; monographie USP 1,520-1,525"
   statut: valide_litterature
+  references:
+    - laster_1994_densites
+    - monographie_sevoflurane
 
 desflurane_masse_volumique_liquide:
   valeur: 1465.0
   unite: "kg/m^3"
   incertitude: 10.0
   distribution: normale
-  source: "Notice desflurane — densité du liquide à 20 °C"
+  source: "Laster 1994 : 1,4651 ± 0,0004 g/mL à 20 °C"
   statut: valide_litterature
+  references:
+    - laster_1994_densites
 
 # Coût unitaire indicatif du liquide (fortement dépendant du marché → a_verifier).
 sevoflurane_cout_par_ml:
@@ -178,21 +212,30 @@ sevoflurane_prg_100ans:
   unite: "kgCO2e/kg"
   incertitude: 15.0
   distribution: normale
-  source: "Sulbaek Andersen et al., Anesth Analg 2010 — PRG100 sévoflurane"
+  source: "Ryan & Nielsen 2010 : PRG100 = 130 (révisé à la hausse en 2023)"
   statut: valide_litterature
+  references:
+    - ryan_nielsen_2010_prg
+    - sulbaek_andersen_2010_climat
+    - sulbaek_andersen_2023_revision
 
 desflurane_prg_100ans:
   valeur: 2540.0
   unite: "kgCO2e/kg"
   incertitude: 200.0
   distribution: normale
-  source: "Sulbaek Andersen et al., Anesth Analg 2010 — PRG100 desflurane"
+  source: "Ryan & Nielsen 2010 : PRG100 = 2540"
   statut: valide_litterature
+  references:
+    - ryan_nielsen_2010_prg
+    - sulbaek_andersen_2010_climat
 
 n2o_prg_100ans:
   valeur: 265.0
   unite: "kgCO2e/kg"
   incertitude: 20.0
   distribution: normale
-  source: "GIEC AR5 — PRG100 du protoxyde d'azote"
+  source: "GIEC AR5 tableau 8.7 : PRG100 = 265 (AR4 : 298 ; AR6 : 273)"
   statut: valide_litterature
+  references:
+    - giec_ar5_2013

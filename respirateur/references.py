@@ -39,6 +39,13 @@ class EntreeReference:
     distribution: str = "deterministe"
     unite: str | None = None
     commentaire: str | None = None
+    references: tuple[str, ...] = ()
+    """Clés de ``donnees/bibliographie.yaml`` justifiant la valeur.
+
+    Le champ ``source`` reste une phrase lisible ; ``references`` en est la
+    contrepartie **vérifiable par machine** (voir
+    :func:`respirateur.bibliographie.verifier_tracabilite`).
+    """
 
 
 @dataclass(frozen=True)
@@ -92,6 +99,7 @@ def charger_references(
             distribution=str(champ.get("distribution", "deterministe")),
             unite=champ.get("unite"),
             commentaire=champ.get("commentaire"),
+            references=tuple(champ.get("references", ())),
         )
         for nom, champ in donnees.items()
     }

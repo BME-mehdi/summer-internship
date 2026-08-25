@@ -11,12 +11,17 @@
 
 # -- Chaux sodée classique (avec hydroxydes forts) -------------------------
 chaux_sodee_capacite_co2:
-  valeur: 4.5               # mol CO₂ / kg (~ 20 L CO₂/100 g ≈ classique)
+  valeur: 4.5               # mol CO₂ / kg (~ 20 L CO₂/100 g en usage réel)
   unite: "mol/kg"
   incertitude: 0.5
   distribution: normale
-  source: "Notice absorbant chaux sodée — à confirmer"
+  source: >-
+    Yamakage 2009 donne le maximum stœchiométrique de 26 L CO₂/100 g
+    (≈ 11,6 mol/kg) ; la capacité utile en usage clinique est très inférieure,
+    d'où une valeur retenue à ~20 L/100 g et un statut prudent.
   statut: a_verifier
+  references:
+    - yamakage_2009_absorbants
 
 chaux_sodee_masse_charge:
   valeur: 1.0               # kg d'absorbant dans le canister
@@ -55,8 +60,14 @@ chaux_sodee_seuil_dessiccation:
   unite: "fraction"
   incertitude: 0.01
   distribution: normale
-  source: "Seuil de dessiccation à conséquence toxicologique — littérature"
+  source: >-
+    Fang 1995 et Keijzer 2005 établissent que la production de CO exige un
+    absorbant desséché, mais ne publient pas de seuil unique en fraction
+    massique : la valeur reste une hypothèse de modélisation.
   statut: a_verifier
+  references:
+    - fang_1995_monoxyde_carbone
+    - keijzer_2005_monoxyde_carbone
 
 # -- Absorbant sans hydroxydes forts (type Amsorb) -------------------------
 absorbant_sans_koh_capacite_co2:
@@ -72,5 +83,10 @@ absorbant_sans_koh_fraction_hydroxydes_forts:
   unite: "fraction"
   incertitude: 0.0
   distribution: deterministe
-  source: "Absorbant conçu sans KOH/NaOH (production CO/composé A quasi nulle)"
+  source: >-
+    Absorbant conçu sans KOH/NaOH : c'est l'absence d'hydroxydes forts qui
+    supprime la dégradation en CO et composé A (Frink 1992, Fang 1995).
   statut: valide_litterature
+  references:
+    - frink_1992_compose_a
+    - fang_1995_monoxyde_carbone

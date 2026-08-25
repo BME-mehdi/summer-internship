@@ -33,6 +33,13 @@
         "type": "string",
         "minLength": 1
       },
+      "references": {
+        "description": "Clés de donnees/bibliographie.yaml justifiant la valeur. Exigée pour tout statut autre que a_verifier.",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "type": "string", "minLength": 3 }
+      },
       "statut": {
         "description": "Niveau de crédibilité de la valeur.",
         "type": "string",
@@ -41,6 +48,18 @@
       "commentaire": {
         "type": "string"
       }
-    }
+    },
+    "allOf": [
+      {
+        "$comment": "Une valeur déclarée validée DOIT citer au moins une entrée de la bibliographie : c'est ce qui empêche un statut « valide_litterature » de reposer sur une source en prose non vérifiable.",
+        "if": {
+          "properties": {
+            "statut": { "enum": ["valide_litterature", "valide_manuel"] }
+          },
+          "required": ["statut"]
+        },
+        "then": { "required": ["references"] }
+      }
+    ]
   }
 }
