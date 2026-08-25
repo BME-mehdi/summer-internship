@@ -1,0 +1,192 @@
+"""Première tranche verticale démontrable (§ 5, instruction M5.9, M5.10).
+
+Cette tranche relie de bout en bout, **sans écran**, toutes les couches de M5 :
+
+    VÉRITÉ (SimulateurVentilation)
+        → PERCEPTION (capteurs de pression / débit / volume)
+        → DÉCISION (Moniteur, GestionnaireAlarmes)
+        → ENREGISTREMENT (tampon circulaire)
+
+Elle produit, pour au moins trois grandeurs, un **double affichage
+vérité/mesuré** (instruction M5.10) rendant l'erreur d'instrument observable
+plutôt que supposée, et alimente les courbes pression/débit/volume de la
+première fenêtre (l'IHM Qt les consomme telles quelles en M6).
+
+Ce module orchestre le noyau : comme l'ordonnanceur, il est autorisé à lire la
+couche vérité (§ 5.2). La conversion clinique reste à la frontière d'affichage.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from respirateur.dispositif.alarmes import (
+    DefinitionAlarme,
+    GestionnaireAlarmes,
+    Urgence,
+)
+from respirateur.dispositif.capteurs import (
+    CapteurDebitFilChaud,
+    CapteurPression,
+)
+from respirateur.dispositif.controle.volume_controle import ControleurVolumeCourant
+from respirateur.dispositif.modes import PhaseCycle
+from respirateur.dispositif.moniteur import EchantillonMoniteur, Moniteur
+from respirateur.enregistrement.tampon import TamponCirculaire
+from respirateur.physio.poumon import PoumonRC, PoumonVenegas
+from respirateur.simulateur import ReglagesVentilation, SimulateurVentilation
+from respirateur.unites import cmh2o_vers_pa
+
+
+@dataclass
+class DoubleGrandeur:
+    """Couple (valeur vraie, valeur mesurée) d'une grandeur, avec écart."""
+
+    vraie: float
+    mesuree: float
+
+    @property
+    def erreur(self) -> float:
+        """Écart signé mesuré − vrai (unité SI de la grandeur)."""
+        return self.mesuree - self.vraie
+
+
+@dataclass
+class TrancheVerticale:
+    """Orchestrateur bout-en-bout vérité → perception → décision → trace."""
+
+    poumon: PoumonRC | PoumonVenegas
+    reglages: ReglagesVentilation
+    resistance_inspiratoire: float = 6.0e5
+    dt: float = 1.0e-3
+    seuil_alarme_pression: float = field(default_factory=lambda: cmh2o_vers_pa(40.0))
+
+    _sim: SimulateurVentilation = field(init=False)
+    _ctrl: ControleurVolumeCourant = field(init=False)
+    _capteur_pression: CapteurPression = field(init=False)
+    _capteur_debit: CapteurDebitFilChaud = field(init=False)
+    _moniteur: Moniteur = field(init=False)
+    _alarmes: GestionnaireAlarmes = field(init=False)
+    _tampon: TamponCirculaire = field(init=False)
+    _volume_mesure: float = field(default=0.0, init=False)
+
+    def __post_init__(self) -> None:
+        self._sim = SimulateurVentilation(
+            poumon=self.poumon,
+            reglages=self.reglages,
+            resistance_inspiratoire=self.resistance_inspiratoire,
+        )
+        self._ctrl = ControleurVolumeCourant(
+            aire_piston=self._sim.piston.aire,
+            volume_courant_cible=self.reglages.volume_courant_cible,
+        )
+        self._capteur_pression = CapteurPression(periode_echantillonnage=self.dt)
+        self._capteur_debit = CapteurDebitFilChaud(periode_echantillonnage=self.dt)
+        self._moniteur = Moniteur()
+        self._tampon = TamponCirculaire(capacite=200_000)
+        self._alarmes = GestionnaireAlarmes()
+        self._alarmes.enregistrer(
+            DefinitionAlarme(
+                identifiant="pression_haute",
+                urgence=Urgence.RISQUE_IMMEDIAT,
+                a_verrouillage=True,
+                latence_confirmation=0.05,
+            )
+        )
+
+    # ------------------------------------------------------------------
+    @property
+    def moniteur(self) -> Moniteur:
+        """Moniteur (grandeurs dérivées des mesures)."""
+        return self._moniteur
+
+    @property
+    def alarmes(self) -> GestionnaireAlarmes:
+        """Gestionnaire d'alarmes courant."""
+        return self._alarmes
+
+    @property
+    def tampon(self) -> TamponCirculaire:
+        """Tampon circulaire des traces."""
+        return self._tampon
+
+    def executer_cycles(self, nb_cycles: int) -> list[DoubleGrandeur]:
+        """Exécute ``nb_cycles`` cycles, renvoie le VT vrai/mesuré par cycle."""
+        periode = 1.0 / self.reglages.frequence
+        t_insp = periode * self.reglages.rapport_ie
+        n_pas = int(round(periode / self.dt))
+        double_vt: list[DoubleGrandeur] = []
+
+        for _ in range(nb_cycles):
+            self._moniteur.reinitialiser()
+            vt_vrai_min = self._sim._volume_pulmonaire  # noqa: SLF001
+            vt_vrai_max = vt_vrai_min
+            t_cycle = 0.0
+            for _pas in range(n_pas):
+                en_inspiration = t_cycle < t_insp
+                self._sim.definir_phase(
+                    PhaseCycle.INSPIRATION if en_inspiration else PhaseCycle.EXPIRATION
+                )
+                fraction = t_cycle / t_insp if t_insp > 0 else 1.0
+                consigne = self._ctrl.consigne_position(fraction, en_inspiration)
+                etat = self._sim.avancer(self.dt, consigne)
+                t = etat.temps
+
+                # PERCEPTION : la vérité traverse les capteurs (seule flèche permise).
+                p_mesuree = self._capteur_pression.mesurer(etat.pression_voies, t)
+                q_mesure = self._capteur_debit.mesurer(etat.debit, t)
+                # Volume mesuré : intégration du débit mesuré (comme une machine réelle).
+                self._volume_mesure += q_mesure * self.dt if en_inspiration else 0.0
+                if not en_inspiration:
+                    self._volume_mesure = max(
+                        self._volume_mesure - abs(q_mesure) * self.dt, 0.0
+                    )
+
+                # DÉCISION : moniteur et alarmes ne voient que le mesuré.
+                self._moniteur.ajouter(
+                    EchantillonMoniteur(
+                        temps=t,
+                        pression_voies=p_mesuree,
+                        debit=q_mesure,
+                        volume=self._volume_mesure,
+                    )
+                )
+                self._alarmes.evaluer(
+                    {"pression_haute": p_mesuree > self.seuil_alarme_pression}, self.dt
+                )
+
+                # ENREGISTREMENT : trace vérité + mesuré côte à côte (M5.10).
+                self._tampon.enregistrer(
+                    t,
+                    {
+                        "pression_vraie": etat.pression_voies,
+                        "pression_mesuree": p_mesuree,
+                        "debit_vrai": etat.debit,
+                        "debit_mesure": q_mesure,
+                        "volume_vrai": etat.volume_pulmonaire,
+                        "volume_mesure": self._volume_mesure,
+                    },
+                )
+                vt_vrai_max = max(vt_vrai_max, etat.volume_pulmonaire)
+                vt_vrai_min = min(vt_vrai_min, etat.volume_pulmonaire)
+                t_cycle += self.dt
+
+            vt_vrai = vt_vrai_max - vt_vrai_min
+            vt_mesure = self._moniteur.volume_courant()
+            self._ctrl.corriger_cycle(vt_vrai)
+            double_vt.append(DoubleGrandeur(vraie=vt_vrai, mesuree=vt_mesure))
+        return double_vt
+
+    def courbes(self) -> dict[str, list[tuple[float, float]]]:
+        """Séries temporelles pour la première fenêtre (pression/débit/volume)."""
+        return {
+            nom: self._tampon.series(nom)
+            for nom in (
+                "pression_vraie",
+                "pression_mesuree",
+                "debit_vrai",
+                "debit_mesure",
+                "volume_vrai",
+                "volume_mesure",
+            )
+        }
