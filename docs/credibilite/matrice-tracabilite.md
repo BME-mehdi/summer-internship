@@ -42,17 +42,24 @@ exigence sans preuve apparaît explicitement comme **non vérifiée**, jamais om
 | Exigence | Méthode | Artefact de preuve | Résultat |
 |---|---|---|---|
 | EX-VERIF-01 — valeur physique dans references.yaml avec source/statut | test, schéma | `donnees/references.yaml`, `donnees/schema_references.json`, `tests/test_references.py` | vérifié |
+| EX-VERIF-01b — constante validée traçable à une référence à DOI | test, schéma | `donnees/bibliographie.yaml`, `respirateur/bibliographie.py`, `tests/test_bibliographie.py` | vérifié (0 défaut) |
 | EX-VERIF-02 — trace exportée porte SHA git, hachages, versions | test | `respirateur/dispositif/enregistrement.py`, `tests/test_provenance_m6.py` | vérifié |
 | EX-VERIF-03 — solveur reproduit solutions analytiques (tolérance) | analytique | `verification/analytique.py`, `tests/test_reseau.py` | vérifié |
 | EX-VERIF-04 — conservation par espèce sur 10⁶ pas | invariant | `verification/invariants.py`, `tests/test_gaz.py` | vérifié (seuil déclaré) |
 | EX-VERIF-05 — chaque EX-PERF a robustesse STL + résultat falsification | STL, CMA-ES | `verification/exigences_stl.py`, `verification/falsification.py`, `tests/test_falsification_m9.py` | vérifié |
 | EX-VERIF-06 — déterminisme par graine sous exécution parallèle | double exécution | `respirateur/physio/cohorte.py`, `etudes/etude_08_cohorte.py`, `tests/test_cohorte_sensibilite_m11.py` | vérifié |
-| EX-VERIF-07 — toute figure du rapport produite par script versionné | revue | `etudes/` (études 03–09) | vérifié (aucune figure manuelle) |
+| EX-VERIF-07 — toute figure du rapport produite par script versionné | revue | `etudes/` (études 03–11) | vérifié (aucune figure manuelle) |
+| EX-VERIF-08 — ordre de convergence observé, GCI, incertitude numérique | MMS, Richardson, GCI | `verification/vandv.py`, `etudes/etude_10_convergence.py`, `tests/test_vandv_convergence.py` | vérifié (p̂ = 1,00) |
+| EX-VERIF-09 — erreur de comparaison E=S−D vs U_val sur données publiées | validation ASME | `verification/validation_experimentale.py`, `etudes/etude_11_validation.py`, `tests/test_validation_experimentale.py` | vérifié (réserve déclarée) |
+| EX-VERIF-10 — essai reproductible sur grille publique alignée ISO | protocole | `donnees/validation.yaml`, `tests/test_protocole_iso.py` | vérifié (8/8 conformes) |
 
 ## Notes
 
-- **N3 (protocole normatif ISO 80601-2-13)** : conditionnel à l'accès aux normes
-  (Q3, R4). Non atteint à ce jour, déclaré comme tel — non une omission.
+- **N3 (protocole normatif ISO 80601-2-13)** : **inatteignable sans achat des
+  normes** — les tables d'essai normatives ne sont reproduites dans aucune source
+  libre (voir `plan-vv.md`, § N3). À défaut, une grille d'essai publique alignée
+  (MHRA RMVS) est encodée comme substitut déclaré (EX-VERIF-10) ; l'appareil de
+  test est prêt à accueillir la table normative si elle devient accessible.
 - Les paramètres de cohorte (`cohorte_*`) et certains coûts sont marqués
   `a_verifier` dans `references.yaml` (G11.5) : leur incertitude est déclarée et
   n'affecte pas la structure du code.
