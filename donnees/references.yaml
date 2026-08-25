@@ -31,3 +31,140 @@ pression_atmospherique_reference:
   distribution: deterministe
   source: "CGPM 1954 — atmosphère normale"
   statut: valide_litterature
+
+# ==========================================================================
+# Cohorte virtuelle (M11) — compliance et résistance respiratoires par
+# archétype. Valeurs SI : compliance en m³·Pa⁻¹, résistance en Pa·s·m⁻³.
+# Les moyennes sont issues d'ordres de grandeur cliniques usuels ; faute de
+# source primaire vérifiée par archétype, elles sont marquées `a_verifier`
+# (signalées comme telles dans le rapport de cohorte — G11.5).
+# Conversion repère : 1 mL/cmH₂O = 1,0197e-8 m³/Pa ; 1 cmH₂O/L/s = 9,80665e3 Pa·s·m⁻³.
+# ==========================================================================
+
+# -- Nouveau-né : compliance ~3 mL/cmH₂O, résistance ~40 cmH₂O/L/s.
+cohorte_nouveau_ne_compliance:
+  valeur: 3.06e-08
+  unite: "m^3/Pa"
+  incertitude: 1.02e-08
+  distribution: normale
+  source: "Ordre de grandeur néonatal — à confirmer"
+  statut: a_verifier
+cohorte_nouveau_ne_resistance:
+  valeur: 3.92e+06
+  unite: "Pa*s/m^3"
+  incertitude: 9.81e+05
+  distribution: normale
+  source: "Ordre de grandeur néonatal — à confirmer"
+  statut: a_verifier
+
+# -- Enfant : compliance ~15 mL/cmH₂O, résistance ~20 cmH₂O/L/s.
+cohorte_enfant_compliance:
+  valeur: 1.53e-07
+  unite: "m^3/Pa"
+  incertitude: 4.08e-08
+  distribution: normale
+  source: "Ordre de grandeur pédiatrique — à confirmer"
+  statut: a_verifier
+cohorte_enfant_resistance:
+  valeur: 1.96e+06
+  unite: "Pa*s/m^3"
+  incertitude: 5.88e+05
+  distribution: normale
+  source: "Ordre de grandeur pédiatrique — à confirmer"
+  statut: a_verifier
+
+# -- Adulte normal : compliance ~50 mL/cmH₂O, résistance ~10 cmH₂O/L/s.
+cohorte_adulte_normal_compliance:
+  valeur: 5.10e-07
+  unite: "m^3/Pa"
+  incertitude: 1.02e-07
+  distribution: normale
+  source: "Physiologie respiratoire adulte — ordre de grandeur"
+  statut: a_verifier
+cohorte_adulte_normal_resistance:
+  valeur: 9.81e+05
+  unite: "Pa*s/m^3"
+  incertitude: 2.94e+05
+  distribution: normale
+  source: "Physiologie respiratoire adulte — ordre de grandeur"
+  statut: a_verifier
+
+# -- Adulte obèse : compliance réduite ~35 mL/cmH₂O, résistance ~13 cmH₂O/L/s.
+cohorte_adulte_obese_compliance:
+  valeur: 3.57e-07
+  unite: "m^3/Pa"
+  incertitude: 1.02e-07
+  distribution: normale
+  source: "Obésité — compliance thoraco-pulmonaire réduite, ordre de grandeur"
+  statut: a_verifier
+cohorte_adulte_obese_resistance:
+  valeur: 1.27e+06
+  unite: "Pa*s/m^3"
+  incertitude: 3.92e+05
+  distribution: normale
+  source: "Obésité — résistance accrue, ordre de grandeur"
+  statut: a_verifier
+
+# -- SDRA : compliance très réduite ~30 mL/cmH₂O, résistance ~12 cmH₂O/L/s.
+cohorte_sdra_compliance:
+  valeur: 3.06e-07
+  unite: "m^3/Pa"
+  incertitude: 1.02e-07
+  distribution: normale
+  source: "SDRA — poumon « baby lung », ordre de grandeur"
+  statut: a_verifier
+cohorte_sdra_resistance:
+  valeur: 1.18e+06
+  unite: "Pa*s/m^3"
+  incertitude: 3.92e+05
+  distribution: normale
+  source: "SDRA — ordre de grandeur"
+  statut: a_verifier
+
+# -- BPCO : compliance élevée ~60 mL/cmH₂O, résistance élevée ~25 cmH₂O/L/s.
+cohorte_bpco_compliance:
+  valeur: 6.12e-07
+  unite: "m^3/Pa"
+  incertitude: 1.53e-07
+  distribution: normale
+  source: "BPCO — hyperinflation, ordre de grandeur"
+  statut: a_verifier
+cohorte_bpco_resistance:
+  valeur: 2.45e+06
+  unite: "Pa*s/m^3"
+  incertitude: 7.85e+05
+  distribution: normale
+  source: "BPCO — obstruction, ordre de grandeur"
+  statut: a_verifier
+
+# -- Pneumopéritoine laparoscopique : compliance réduite ~30 mL/cmH₂O, R ~11.
+cohorte_pneumoperitoine_compliance:
+  valeur: 3.06e-07
+  unite: "m^3/Pa"
+  incertitude: 8.16e-08
+  distribution: normale
+  source: "Pneumopéritoine — compliance réduite par insufflation, ordre de grandeur"
+  statut: a_verifier
+cohorte_pneumoperitoine_resistance:
+  valeur: 1.08e+06
+  unite: "Pa*s/m^3"
+  incertitude: 2.94e+05
+  distribution: normale
+  source: "Pneumopéritoine — ordre de grandeur"
+  statut: a_verifier
+
+# -- Bronchospasme : compliance ~45 mL/cmH₂O, résistance très élevée ~35.
+cohorte_bronchospasme_compliance:
+  valeur: 4.59e-07
+  unite: "m^3/Pa"
+  incertitude: 1.22e-07
+  distribution: normale
+  source: "Bronchospasme — ordre de grandeur"
+  statut: a_verifier
+cohorte_bronchospasme_resistance:
+  valeur: 3.43e+06
+  unite: "Pa*s/m^3"
+  incertitude: 9.81e+05
+  distribution: normale
+  source: "Bronchospasme — obstruction sévère, ordre de grandeur"
+  statut: a_verifier

@@ -13,8 +13,10 @@ from etudes import (
     etude_05_end_tidal,
     etude_06_defauts,
     etude_07_diagnosticabilite,
-    etude_08_falsification,
+    etude_08_cohorte,
+    etude_09_sensibilite,
     etude_altitude,
+    etude_falsification,
 )
 
 
@@ -32,7 +34,11 @@ def main() -> None:
     print()
     etude_07_diagnosticabilite.main()
     print()
-    etude_08_falsification.main()
+    etude_falsification.main()
+    print()
+    etude_08_cohorte.main()
+    print()
+    etude_09_sensibilite.main()
 
 
 if __name__ == "__main__":
