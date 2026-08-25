@@ -38,7 +38,10 @@ verif = [
 ]
 etudes = [
   "pandas==2.2.3",
-  "matplotlib==3.10.0",
+  # matplotlib ≥ 3.11 : les versions antérieures débordent la pile à
+  # l'enregistrement d'une figure sous Python 3.14 (récursion deepcopy des
+  # Path), défaut corrigé en amont dans la 3.11.
+  "matplotlib==3.11.1",
   "SALib==1.5.1",
   "cma==4.0.0",
 ]
@@ -54,6 +57,12 @@ packages = ["respirateur", "ihm", "verification"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+  # Avertissement interne bénin de matplotlib ≥ 3.11 lors du rendu d'axes
+  # jumeaux (produit matriciel sur une transformation non finalisée) ; sans
+  # effet sur les figures produites, vérifiées non vides par ailleurs.
+  "ignore:invalid value encountered in dot:RuntimeWarning",
+]
 
 [tool.mypy]
 python_version = "3.12"

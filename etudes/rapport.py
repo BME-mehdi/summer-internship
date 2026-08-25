@@ -30,6 +30,9 @@ from etudes import (
     etude_07_diagnosticabilite,
     etude_08_cohorte,
     etude_09_sensibilite,
+    etude_10_convergence,
+    etude_11_validation,
+    etude_12_performance,
     etude_altitude,
     etude_falsification,
 )
@@ -37,7 +40,9 @@ from respirateur.references import RACINE_PROJET
 
 #: Études incluses dans le rapport : (titre de section, module, identifiant figure).
 ETUDES_RAPPORT = (
+    ("Vérification numérique ASME V&V 20 (MMS, ordre, GCI)", etude_10_convergence, "fig-convergence"),  # noqa: E501
     ("Commande en volume contrôlé (EX-PERF-01/02)", etude_03_commande, "fig-vc"),
+    ("Validation quantitative contre bancs publiés (E vs U_val)", etude_11_validation, "fig-validation"),  # noqa: E501
     ("Effet de l'altitude sur le vaporisateur", etude_altitude, "fig-altitude"),
     ("Bas débit : consommation, coût, empreinte carbone", etude_04_bas_debit, "fig-bas-debit"),
     ("Contrôle de la concentration expirée (3×3)", etude_05_end_tidal, "fig-end-tidal"),
@@ -46,6 +51,7 @@ ETUDES_RAPPORT = (
     ("Robustesse STL, falsification, propriétés P1–P4", etude_falsification, "fig-stl"),
     ("Essai in silico sur cohorte virtuelle", etude_08_cohorte, "fig-cohorte"),
     ("Analyse de sensibilité (Sobol, surrogat GP)", etude_09_sensibilite, "fig-sensibilite"),
+    ("Débit du solveur sur circuit complet (EX-PERF-03)", etude_12_performance, "fig-performance"),
 )
 
 #: Documents de crédibilité inclus par référence (chemins relatifs au dépôt).
@@ -64,6 +70,20 @@ def _capturer(etude: ModuleType) -> str:
     with redirect_stdout(tampon):
         etude.main()
     return tampon.getvalue().rstrip()
+
+
+def _figure_markdown(ident: str) -> str | None:
+    """Retourne l'inclusion Markdown de la figure PNG si elle a été générée.
+
+    Le rapport reste valide sans figures (les tableaux déterministes en tiennent
+    lieu) : l'image n'est incluse que si `make figures` l'a produite. Le rapport
+    ne dépend donc pas de matplotlib, mais l'enrichit lorsqu'il est disponible.
+    """
+    chemin = RACINE_PROJET / "docs" / "rapport" / "figures" / f"{ident}.png"
+    if not chemin.exists():
+        return None
+    relatif = chemin.relative_to(RACINE_PROJET / "docs" / "rapport")
+    return f"![{ident}]({relatif.as_posix()})\n"
 
 
 def assembler() -> str:
@@ -95,6 +115,9 @@ def assembler() -> str:
     for i, (titre, module, ident) in enumerate(ETUDES_RAPPORT, start=1):
         parties.append(f"### {i}. {titre}\n")
         parties.append(f"*Figure `{ident}` — source : `{module.__name__}`*\n")
+        image = _figure_markdown(ident)
+        if image:
+            parties.append(image)
         parties.append("```")
         parties.append(_capturer(module))
         parties.append("```\n")

@@ -7,7 +7,7 @@
 PY := python
 UV := uv
 
-.PHONY: aide verifier lint typage tests invariants demo etudes rapport mutation nettoyer installer
+.PHONY: aide verifier lint typage tests invariants demo etudes figures rapport mutation nettoyer installer
 
 aide:
 	@echo "Cibles disponibles :"
@@ -15,6 +15,7 @@ aide:
 	@echo "  verifier   — lint + typage + tests + invariants (porte principale)"
 	@echo "  demo       — lance l'IHM (nécessite le groupe ihm)"
 	@echo "  etudes     — exécute les études scriptées sans écran"
+	@echo "  figures    — génère les figures de publication (nécessite matplotlib)"
 	@echo "  rapport    — assemble le rapport final"
 	@echo "  mutation   — test de mutation du noyau"
 	@echo "  nettoyer   — supprime les artefacts transitoires"
@@ -29,7 +30,7 @@ lint:
 	$(UV) run ruff check respirateur ihm bancs verification tests etudes
 
 typage:
-	$(UV) run mypy respirateur
+	$(UV) run mypy
 
 tests:
 	$(UV) run pytest
@@ -42,6 +43,9 @@ demo:
 
 etudes:
 	$(UV) run --extra etudes $(PY) -m etudes
+
+figures:
+	$(UV) run --extra etudes $(PY) -m etudes.figures
 
 rapport:
 	$(UV) run --extra etudes $(PY) -m etudes.rapport
