@@ -221,9 +221,22 @@ def indice_convergence_grille(
     `GCI = Fs · |ε| / (r^p − 1)`, avec `Fs = 1,25` lorsque l'ordre est estimé sur
     **trois** maillages ou plus (Fs = 3 pour deux maillages seulement — un choix
     de `Fs` non déclaré est une faute de méthode).
+
+    Un ordre observé négatif ou nul est refusé : la formule produirait alors un
+    GCI négatif, c'est-à-dire une « incertitude » négative, qui n'a aucun sens.
+    Un tel ordre signale que la quantité d'intérêt n'est pas dans le régime
+    asymptotique — souvent parce qu'elle n'est pas une fonctionnelle régulière de
+    la solution (un extremum échantillonné, par exemple).
     """
     if f_fin == 0.0:
         raise ValueError("Valeur fine nulle : erreur relative indéfinie.")
+    if ordre <= 0.0:
+        raise ValueError(
+            f"Ordre observé non positif ({ordre:.3f}) : l'erreur ne décroît pas "
+            "avec le raffinement, aucun GCI n'est définissable. La quantité "
+            "d'intérêt n'est probablement pas une fonctionnelle régulière de la "
+            "solution discrète."
+        )
     epsilon = (f_moyen - f_fin) / f_fin
     gci = facteur_securite * abs(epsilon) / (r**ordre - 1.0)
     return IndiceConvergenceGrille(
@@ -307,6 +320,11 @@ def etudier_convergence(
     GCI soient définis). Si ``valeur_exacte`` est fournie, les erreurs sont
     absolues ; sinon la valeur extrapolée de Richardson en tient lieu, ce qui
     permet de traiter les cas sans solution de référence.
+
+    Lève :class:`ValueError` si la séquence ne converge pas de façon monotone :
+    publier un GCI hors régime asymptotique serait une incertitude fictive. Les
+    quantités concernées relèvent alors de
+    :func:`incertitude_numerique_par_dispersion`.
     """
     if len(pas) < 3:
         raise ValueError("Au moins trois maillages sont requis (ASME V&V 20).")
@@ -335,6 +353,73 @@ def etudier_convergence(
         ordre_trois_maillages=ordre_3,
         gci=gci,
         ordre_theorique=ordre_theorique,
+    )
+
+
+@dataclass(frozen=True)
+class IncertitudeParDispersion:
+    """Incertitude numérique majorée par la dispersion sur une plage de pas.
+
+    Toute quantité d'intérêt n'est pas une fonctionnelle régulière de la solution
+    discrète. Le volume courant délivré, par exemple, est un **extremum
+    échantillonné** : l'instant du maximum de volume ne tombe pas sur le même
+    point selon le pas, ce qui ajoute une composante non lisse et détruit la
+    convergence monotone que le GCI présuppose.
+
+    Dans ce cas, plutôt que de publier un GCI invalide ou de taire l'incertitude,
+    on majore `U_num` par la demi-étendue des valeurs obtenues sur la plage de
+    pas explorée. C'est une borne **conservative** et déclarée : elle ne prétend
+    pas être une estimation d'ordre, seulement un majorant honnête.
+    """
+
+    pas: tuple[float, ...]
+    valeurs: tuple[float, ...]
+    motif: str
+
+    @property
+    def valeur_retenue(self) -> float:
+        """Valeur au pas le plus fin (la meilleure disponible)."""
+        return self.valeurs[0]
+
+    @property
+    def u_numerique(self) -> float:
+        """Demi-étendue des valeurs : majorant de l'erreur de discrétisation."""
+        return (max(self.valeurs) - min(self.valeurs)) / 2.0
+
+    @property
+    def u_relative(self) -> float:
+        """Incertitude numérique relative à la valeur retenue."""
+        if self.valeur_retenue == 0.0:
+            return float("inf")
+        return self.u_numerique / abs(self.valeur_retenue)
+
+    def rapport(self) -> str:
+        """Ligne de synthèse pour le journal de vérification."""
+        return (
+            f"U_num par dispersion = {self.u_numerique:.4g} "
+            f"({100 * self.u_relative:.3f} % de {self.valeur_retenue:.6g}) "
+            f"sur dt ∈ [{min(self.pas):.1e}, {max(self.pas):.1e}] — {self.motif}"
+        )
+
+
+def incertitude_numerique_par_dispersion(
+    calcul: Callable[[float], float], pas: tuple[float, ...], motif: str
+) -> IncertitudeParDispersion:
+    """Majore `U_num` par la dispersion sur ``pas``, en déclarant le ``motif``.
+
+    À n'employer que lorsque :func:`etudier_convergence` refuse la séquence : le
+    ``motif`` doit expliquer pourquoi la quantité n'admet pas d'ordre observé,
+    sans quoi ce repli deviendrait un moyen commode d'éviter la vérification.
+    """
+    if len(pas) < 2:
+        raise ValueError("Au moins deux pas sont requis pour une dispersion.")
+    if not motif.strip():
+        raise ValueError(
+            "Le motif du repli sur dispersion est obligatoire : un repli non "
+            "justifié masquerait un défaut de convergence."
+        )
+    return IncertitudeParDispersion(
+        pas=tuple(pas), valeurs=tuple(calcul(h) for h in pas), motif=motif
     )
 
 

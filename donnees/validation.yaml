@@ -1,0 +1,202 @@
+# Jeux de données de validation — mesures publiées servant de référence D
+# dans l'erreur de comparaison ASME V&V 20 : E = S − D.
+#
+# Règle du projet : on n'inscrit ici QUE des valeurs numériques effectivement
+# lues dans une publication accessible, avec le mode d'extraction déclaré. Une
+# valeur « reconstituée » ou « d'ordre de grandeur » n'a pas sa place dans un
+# jeu de validation : elle transformerait la validation en auto-confirmation.
+#
+# Conséquence assumée : ce fichier est COURT. Le peu de données de banc
+# publiées avec leurs incertitudes est la principale limite de validation du
+# projet, et elle est déclarée comme telle plutôt que comblée par invention.
+#
+# Structure imposée par donnees/schema_validation.json.
+
+# ==========================================================================
+# Exactitude du volume courant délivré — banc de Wallon 2013
+# ==========================================================================
+#
+# Wallon 2013 mesure l'écart relatif entre volume courant réglé et volume
+# délivré, sur quatre postes d'anesthésie commerciaux, en trois conditions
+# compliance/résistance et trois volumes cibles.
+#
+# Ce qui est publiquement vérifié et donc encodé ci-dessous : les écarts en
+# condition C60R5 au plus petit volume (300 mL) pour les quatre appareils.
+# Les 27 cellules complètes de la grille ne sont pas reproduites dans les
+# extraits librement accessibles ; les encoder de mémoire serait une fabrication.
+
+wallon_2013_ecart_volume_c60r5_300ml:
+  grandeur: "Écart relatif du volume courant délivré par rapport au volume réglé"
+  unite: "pourcent"
+  reference: wallon_2013_banc_ventilateurs
+  extraction: texte
+  commentaire: >-
+    Condition C = 60 mL/cmH₂O, R = 5 cmH₂O/L/s, volume réglé 300 mL. Les quatre
+    appareils sont des postes d'anesthésie à soufflet ou à turbine, dont
+    l'architecture d'actionneur diffère du piston modélisé ici : la comparaison
+    porte donc sur l'ORDRE DE GRANDEUR et le SIGNE de l'écart, non sur un
+    appariement appareil par appareil. Cette restriction d'applicabilité est le
+    cœur de la lecture ASME V&V 40 du présent cas.
+    L'incertitude de 1 % est une valeur de travail attribuée à la lecture d'un
+    écart publié à 0,5 % près, faute d'incertitude publiée par point ; elle est
+    déclarée ici et propagée comme U_donnée.
+  points:
+    - conditions:
+        appareil: "Primus (Dräger)"
+        compliance_ml_cmh2o: 60
+        resistance_cmh2o_l_s: 5
+        volume_regle_ml: 300
+      valeur: 0.0
+      incertitude: 1.0
+      commentaire: "Meilleur appareil du banc dans cette condition."
+    - conditions:
+        appareil: "Flow-i (Maquet)"
+        compliance_ml_cmh2o: 60
+        resistance_cmh2o_l_s: 5
+        volume_regle_ml: 300
+      valeur: 5.0
+      incertitude: 1.0
+    - conditions:
+        appareil: "Zeus (Dräger)"
+        compliance_ml_cmh2o: 60
+        resistance_cmh2o_l_s: 5
+        volume_regle_ml: 300
+      valeur: 5.0
+      incertitude: 1.0
+    - conditions:
+        appareil: "Aisys (GE)"
+        compliance_ml_cmh2o: 60
+        resistance_cmh2o_l_s: 5
+        volume_regle_ml: 300
+      valeur: 12.5
+      incertitude: 1.0
+      commentaire: >-
+        Appareil le plus en écart du banc : montre qu'un dispositif
+        commercialisé peut sortir de la tolérance ISO au petit volume. Sert de
+        borne supérieure de plausibilité, non de cible.
+
+# ==========================================================================
+# Tolérance normative applicable — critère d'acceptation, non donnée de mesure
+# ==========================================================================
+
+tolerance_iso_80601_2_12_volume:
+  grandeur: "Tolérance d'exactitude du volume courant (critère d'acceptation)"
+  unite: "mL_plus_pourcent"
+  reference: iso_80601_2_12_2020
+  extraction: texte
+  commentaire: >-
+    Formulation citée mot pour mot par Chen 2024 et Madekurozwa 2021, tous deux
+    en accès libre : pour un volume délivré supérieur à 50 mL, l'exactitude doit
+    rester dans ±(4,0 mL + 15 % du volume expiré au raccord patient). Ce n'est
+    PAS une donnée expérimentale : c'est le critère d'acceptation contre lequel
+    l'écart simulé est jugé. Il est enregistré ici pour être versionné et testé
+    au même titre que les données.
+  points:
+    - conditions:
+        terme: "constant_ml"
+      valeur: 4.0
+      incertitude: 0.0
+    - conditions:
+        terme: "proportionnel_pourcent"
+      valeur: 15.0
+      incertitude: 0.0
+    - conditions:
+        terme: "volume_minimal_applicable_ml"
+      valeur: 50.0
+      incertitude: 0.0
+
+tolerance_iso_80601_2_12_peep:
+  grandeur: "Tolérance sur la pression expiratoire positive (critère d'acceptation)"
+  unite: "cmH2O"
+  reference: madekurozwa_2021_ventilateur
+  extraction: texte
+  commentaire: >-
+    ±2 cmH₂O, cité en accès libre par Madekurozwa 2021 appliquant le régime
+    d'essai ISO 80601-2-12:2020.
+  points:
+    - conditions:
+        terme: "tolerance_absolue"
+      valeur: 2.0
+      incertitude: 0.0
+
+# ==========================================================================
+# Grille d'essai reproductible — MHRA RMVS
+# ==========================================================================
+
+grille_mhra_rmvs_volume_controle:
+  grandeur: "Points d'essai compliance/résistance/volume courant en ventilation contrôlée"
+  unite: "sans_dimension"
+  reference: mhra_rmvs_2020
+  extraction: tableau
+  commentaire: >-
+    Grille publiée par le MHRA, librement accessible, décrite comme alignée sur
+    ISO 80601-2-12. Les « valeurs » ci-dessous encodent le volume courant de
+    chaque point ; compliance et résistance sont dans les conditions. Le MHRA
+    précise que ce document ne constitue PAS une démonstration complète de
+    conformité ISO : le projet l'emploie comme grille d'essai reproductible et
+    déclarée, jamais comme preuve de conformité normative (voir N3 dans
+    docs/credibilite/plan-vv.md). Tolérance annoncée sur les composants du
+    poumon d'essai : ±10 %.
+  points:
+    - conditions: {compliance_ml_cmh2o: 50, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 500.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 20, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 500.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 10, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 500.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 20, resistance_cmh2o_l_s: 20, peep_cmh2o: 5}
+      valeur: 500.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 10, resistance_cmh2o_l_s: 50, peep_cmh2o: 5}
+      valeur: 500.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 50, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 300.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 20, resistance_cmh2o_l_s: 20, peep_cmh2o: 5}
+      valeur: 300.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 10, resistance_cmh2o_l_s: 50, peep_cmh2o: 5}
+      valeur: 300.0
+      incertitude: 0.0
+    - conditions: {compliance_ml_cmh2o: 50, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 30.0
+      incertitude: 0.0
+      commentaire: "Petit volume : condition la plus exigeante pour la tolérance."
+    - conditions: {compliance_ml_cmh2o: 50, resistance_cmh2o_l_s: 5, peep_cmh2o: 5}
+      valeur: 15.0
+      incertitude: 0.0
+      commentaire: >-
+        Sous 50 mL, la tolérance ISO citée ne s'applique plus : point conservé
+        comme essai de robustesse, sans critère d'acceptation normatif.
+
+# ==========================================================================
+# Conditions physiologiques de référence
+# ==========================================================================
+
+conditions_physiologiques_reference:
+  grandeur: "Compliance et résistance respiratoires de référence"
+  unite: "mixte"
+  reference: chen_2024_compliance_resistance
+  extraction: texte
+  commentaire: >-
+    Valeurs d'ancrage citées en accès libre par Chen 2024 : adulte normal
+    ≈ 50 mL/cmH₂O et 10 cmH₂O/L/s ; nouveau-né à terme ≈ 5 mL/cmH₂O et
+    50 cmH₂O/L/s. Servent à vérifier que les archétypes de la cohorte virtuelle
+    encadrent bien des valeurs publiées.
+  points:
+    - conditions: {sujet: "adulte_normal", grandeur: "compliance_ml_cmh2o"}
+      valeur: 50.0
+      incertitude: 10.0
+    - conditions: {sujet: "adulte_normal", grandeur: "resistance_cmh2o_l_s"}
+      valeur: 10.0
+      incertitude: 3.0
+    - conditions: {sujet: "nouveau_ne_terme", grandeur: "compliance_ml_cmh2o"}
+      valeur: 5.0
+      incertitude: 1.5
+    - conditions: {sujet: "nouveau_ne_terme", grandeur: "resistance_cmh2o_l_s"}
+      valeur: 50.0
+      incertitude: 15.0

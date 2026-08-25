@@ -412,3 +412,306 @@ keijzer_2005_monoxyde_carbone:
   pages: "6"
   doi: "10.1186/1471-2253-5-6"
   nature: primaire
+
+# ==========================================================================
+# Normes et cadres de crédibilité
+#
+# Ces textes sont **payants** : le projet ne peut citer que leur titre, leur
+# édition et leur objet, jamais leurs tables normatives. Cette limite est la
+# raison technique pour laquelle le niveau de preuve N3 reste inatteignable
+# (voir docs/credibilite/plan-vv.md et limitations-physiques.md).
+# ==========================================================================
+
+iso_80601_2_13_2022:
+  auteurs: "Organisation internationale de normalisation (ISO)"
+  titre: >-
+    ISO 80601-2-13:2022 — Appareils électromédicaux, partie 2-13 : exigences
+    particulières pour la sécurité de base et les performances essentielles des
+    postes de travail d'anesthésie
+  publication: "ISO, Genève (2ᵉ édition, avril 2022)"
+  annee: 2022
+  url: "https://www.iso.org/standard/76679.html"
+  nature: norme
+  commentaire: >-
+    Édition et domaine d'application vérifiés publiquement (page ISO et base des
+    normes reconnues par la FDA). Les tables normatives d'essai — combinaisons
+    compliance/résistance du poumon d'essai et tolérance d'exactitude du volume —
+    ne sont reproduites dans AUCUNE source librement accessible : seuls le
+    domaine d'application et l'avant-propos sont publics. C'est cette
+    indisponibilité, et non un manque d'effort, qui rend N3 inatteignable.
+
+iso_80601_2_12_2020:
+  auteurs: "Organisation internationale de normalisation (ISO)"
+  titre: >-
+    ISO 80601-2-12:2020 — Appareils électromédicaux, partie 2-12 : exigences
+    particulières pour les ventilateurs de réanimation
+  publication: "ISO, Genève (2ᵉ édition 2020 ; version 2023 existante)"
+  annee: 2020
+  url: "https://www.iso.org/obp/ui#iso:std:iso:80601:-2-12:ed-2:v1:en"
+  nature: norme
+  commentaire: >-
+    La tolérance d'exactitude du volume courant est, elle, publiquement
+    vérifiable car citée mot pour mot par deux articles en accès libre
+    (Chen 2024, Madekurozwa 2021) : ±(4,0 mL + 15 % du volume expiré au raccord
+    patient), pour un volume délivré supérieur à 50 mL ; PEP à ±2 cmH₂O. La
+    table 201.102 (grille compliance/résistance) reste payante.
+
+mhra_rmvs_2020:
+  auteurs: "Medicines and Healthcare products Regulatory Agency (MHRA), Royaume-Uni"
+  titre: >-
+    Rapidly Manufactured Ventilator System (RMVS) — specification for ventilators
+    to be used in UK hospitals during the COVID-19 outbreak
+  publication: "gov.uk"
+  annee: 2020
+  url: "https://www.gov.uk/government/publications/specification-for-ventilators-to-be-used-in-uk-hospitals-during-the-coronavirus-covid-19-outbreak/rapidly-manufactured-ventilator-system-rmvs"
+  nature: norme
+  commentaire: >-
+    Document réglementaire **librement accessible** publiant une grille d'essai
+    compliance/résistance/volume courant décrite comme alignée sur
+    ISO 80601-2-12. C'est la meilleure grille publique reproductible dont
+    dispose le projet. Le MHRA précise lui-même qu'il ne s'agit pas d'une
+    démonstration complète de conformité ISO : le projet reprend donc cette
+    grille comme substitut déclaré, jamais comme preuve de conformité.
+
+asme_vv20_2009:
+  auteurs: "American Society of Mechanical Engineers (ASME)"
+  titre: >-
+    ASME V&V 20-2009 (R2021) — Standard for Verification and Validation in
+    Computational Fluid Dynamics and Heat Transfer
+  publication: "ASME, New York"
+  annee: 2009
+  url: "https://www.asme.org/codes-standards/find-codes-standards/standard-for-verification-and-validation-in-computational-fluid-dynamics-and-heat-transfer"
+  nature: norme
+  commentaire: >-
+    Titre, édition et réaffirmation 2021 vérifiés au catalogue ASME. Le texte
+    intégral est payant ; la méthode (erreur de comparaison E = S − D confrontée
+    à U_val composée des incertitudes numérique, d'entrée et expérimentale) est
+    décrite dans la littérature ouverte et c'est elle qu'implémente
+    verification/vandv.py.
+
+asme_vv40_2018:
+  auteurs: "American Society of Mechanical Engineers (ASME)"
+  titre: >-
+    ASME V&V 40-2018 — Assessing Credibility of Computational Modeling through
+    Verification and Validation: Application to Medical Devices
+  publication: "ASME, New York"
+  annee: 2018
+  url: "https://www.asme.org/codes-standards/find-codes-standards/assessing-credibility-of-computational-modeling-through-verification-and-validation-application-to-medical-devices"
+  nature: norme
+  commentaire: >-
+    Cadre de crédibilité **proportionnée au risque** : l'exigence de rigueur
+    dépend de l'influence du modèle sur la décision et de la gravité de ses
+    conséquences. Texte payant ; substance décrite dans Morrison 2019 et reprise
+    par la FDA (guide 2023).
+
+fda_2016_rapport_modelisation:
+  auteurs: "U.S. Food and Drug Administration (CDRH)"
+  titre: "Reporting of Computational Modeling Studies in Medical Device Submissions"
+  publication: "FDA, guide final du 21 septembre 2016"
+  annee: 2016
+  url: "https://www.fda.gov/media/87586/download"
+  nature: rapport_organisme
+  commentaire: "Guide librement accessible : format de rapport d'une étude de modélisation."
+
+fda_2023_credibilite:
+  auteurs: "U.S. Food and Drug Administration (CDRH)"
+  titre: >-
+    Assessing the Credibility of Computational Modeling and Simulation in
+    Medical Device Submissions
+  publication: "FDA, guide final du 16 novembre 2023"
+  annee: 2023
+  url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-credibility-computational-modeling-and-simulation-medical-device-submissions"
+  nature: rapport_organisme
+  commentaire: >-
+    Reprend les concepts d'ASME V&V 40-2018 dans un cadre plus général. Guide
+    gratuit : c'est donc le texte de référence effectivement citable pour la
+    crédibilité, en lieu et place de la norme payante.
+
+# ==========================================================================
+# Bancs d'essai publiés — points de validation quantitative
+# ==========================================================================
+
+wallon_2013_banc_ventilateurs:
+  auteurs: "Wallon G, Bonnet A, Guérin C"
+  titre: >-
+    Delivery of tidal volume from four anaesthesia ventilators during
+    volume-controlled ventilation: a bench study
+  publication: "British Journal of Anaesthesia"
+  annee: 2013
+  volume: "110(6)"
+  pages: "1045-1051"
+  doi: "10.1093/bja/aes594"
+  nature: primaire
+  commentaire: >-
+    Banc de référence du projet : quatre postes d'anesthésie (Aisys, Flow-i,
+    Primus, Zeus), trois conditions C/R (C60R5, C30R5, C60R20) et trois volumes
+    courants (300, 500, 800 mL), avec erreurs de délivrance publiées. C'est le
+    seul jeu de données permettant une validation **quantitative** du simulateur
+    contre des mesures physiques. Une correction existe (Hallbäck 2016,
+    PMID 27106982) et doit être citée avec l'article.
+
+chen_2024_compliance_resistance:
+  auteurs: "Chen Y, et al."
+  titre: >-
+    Influence of compliance and resistance of the test lung on the accuracy of
+    the tidal volume delivered by the ventilator
+  publication: "BMC Pulmonary Medicine"
+  annee: 2024
+  volume: "24"
+  doi: "10.1186/s12890-024-03294-1"
+  nature: primaire
+  commentaire: >-
+    29 conditions d'essai (compliance 1 à 50 mL/cmH₂O, résistance 20 à
+    200 cmH₂O/L/s, volumes 30 à 500 mL), en accès libre. Cite mot pour mot la
+    tolérance ISO 80601-2-12 et observe que la norme ne justifie pas publiquement
+    le choix de ses combinaisons C/R — appui direct de l'argument N3.
+
+madekurozwa_2021_ventilateur:
+  auteurs: "Madekurozwa M, et al."
+  titre: "A Novel Ventilator Design for COVID-19 and Resource-Limited Settings"
+  publication: "Frontiers in Medical Technology"
+  annee: 2021
+  doi: "10.3389/fmedt.2021.707826"
+  nature: primaire
+  commentaire: >-
+    Applique le régime d'essai ISO 80601-2-12:2020 avec des configurations
+    explicites (R20/C20, R20/C25, R20/C30, R5/C30) et emploie les tolérances
+    ±(4 mL + 15 %) et PEP ±2 cmH₂O comme critères de succès.
+
+# ==========================================================================
+# État de l'art — simulation in silico, bas débit, jumeaux numériques
+# ==========================================================================
+
+webb_2022_ventilateur_pulse:
+  auteurs: "Webb JB, Bray A, Scheirich A, VanPelt K, Clipp RB, Gerard M, Frembgen S"
+  titre: >-
+    Implementation of a Dynamic and Extensible Mechanical Ventilator Model for
+    Real-Time Physiological Simulation
+  publication: "Annual Modeling and Simulation Conference (ANNSIM), IEEE"
+  annee: 2022
+  pages: "282-293"
+  doi: "10.23919/ANNSIM55834.2022.9859325"
+  nature: primaire
+  commentaire: >-
+    Modèle de ventilateur du moteur Pulse : travail le plus proche du présent
+    simulateur, mais orienté physiologie temps réel plutôt que dispositif.
+
+pulse_machine_anesthesie:
+  auteurs: "Kitware (Pulse Physiology Engine)"
+  titre: "Anesthesia Machine Methodology — semi-closed circle breathing system"
+  publication: "Pulse Physiology Engine, documentation technique"
+  annee: 2024
+  url: "https://pulse.kitware.com/_anesthesia_machine_methodology.html"
+  nature: rapport_organisme
+  commentaire: >-
+    Moteur ouvert modélisant un circuit semi-fermé et l'administration d'agent :
+    état de l'art direct pour un simulateur de poste d'anesthésie.
+
+coetzee_stewart_2002_bas_debit:
+  auteurs: "Coetzee JF, Stewart LJ"
+  titre: >-
+    Fresh gas flow is not the only determinant of volatile agent consumption:
+    a multi-centre study of low-flow anaesthesia
+  publication: "British Journal of Anaesthesia"
+  annee: 2002
+  volume: "88(1)"
+  pages: "46-55"
+  doi: "10.1093/bja/88.1.46"
+  nature: primaire
+  commentaire: >-
+    Référence de comparaison pour l'étude 04 (consommation en bas débit) :
+    montre que le débit de gaz frais n'explique pas seul la consommation.
+
+kennedy_2002_modele_captation:
+  auteurs: "Kennedy RR, French RA, Spencer C"
+  titre: "Predictive Accuracy of a Model of Volatile Anesthetic Uptake"
+  publication: "Anesthesia & Analgesia"
+  annee: 2002
+  volume: "95(6)"
+  pages: "1616-1621"
+  doi: "10.1097/00000539-200212000-00027"
+  nature: primaire
+  commentaire: >-
+    Modèle de captation **validé prospectivement** : c'est le précédent
+    méthodologique auquel ce projet doit se comparer pour la partie
+    pharmacocinétique.
+
+upadya_2018_bas_debit:
+  auteurs: "Upadya M, Saneesh PJ"
+  titre: "Low-flow anaesthesia — underused mode towards sustainable anaesthesia"
+  publication: "Indian Journal of Anaesthesia"
+  annee: 2018
+  volume: "62(3)"
+  pages: "166-172"
+  doi: "10.4103/ija.IJA_413_17"
+  nature: revue
+  commentaire: "Revue de l'anesthésie à bas débit : économie d'agent et empreinte."
+
+gonsard_2024_jumeaux_numeriques:
+  auteurs: "Gonsard A, et al."
+  titre: "Digital twins for chronic lung diseases"
+  publication: "European Respiratory Review"
+  annee: 2024
+  volume: "33(174)"
+  pages: "240159"
+  doi: "10.1183/16000617.0159-2024"
+  nature: revue
+  commentaire: >-
+    Cadre de définition du « jumeau numérique » en médecine respiratoire : sert
+    à situer ce projet sans revendiquer le terme abusivement.
+
+morrison_2019_credibilite:
+  auteurs: "Morrison TM, Pathmanathan P, Adwan M, Margerrison E"
+  titre: >-
+    Assessing Computational Model Credibility Using a Risk-Based Framework:
+    Application to Hemolysis in Centrifugal Blood Pumps
+  publication: "ASAIO Journal"
+  annee: 2019
+  volume: "65(4)"
+  pages: "349-360"
+  doi: "10.1097/MAT.0000000000000996"
+  nature: primaire
+  commentaire: >-
+    Exemple canonique d'application d'ASME V&V 40 : la source ouverte qui rend
+    le cadre exploitable sans acheter la norme.
+
+morrison_2018_science_reglementaire:
+  auteurs: "Morrison TM, Pathmanathan P, et al."
+  titre: >-
+    Advancing Regulatory Science With Computational Modeling for Medical Devices
+    at the FDA's Office of Science and Engineering Laboratories
+  publication: "Frontiers in Medicine"
+  annee: 2018
+  doi: "10.3389/fmed.2018.00241"
+  nature: revue
+
+iso_5356_1_2015:
+  auteurs: "Organisation internationale de normalisation (ISO)"
+  titre: >-
+    ISO 5356-1:2015 — Matériel d'anesthésie et de réanimation respiratoire,
+    raccords coniques, partie 1 : cônes et douilles
+  publication: "ISO, Genève (4ᵉ édition)"
+  annee: 2015
+  url: "https://www.iso.org/standard/54851.html"
+  nature: norme
+  commentaire: >-
+    Familles de tailles publiquement vérifiées (8,5 / 11,5 / 15 / 22 / 23 /
+    30 mm). Les diamètres numériques, la conicité et les tolérances ne figurent
+    dans aucun extrait gratuit : le projet ne modélise donc AUCUNE dimension de
+    raccord et se limite aux tailles nominales. La conicité « 1:40 » souvent
+    citée n'a pas pu être vérifiée sur une source autoritative gratuite et n'est
+    donc pas utilisée.
+
+astm_f1101_retiree:
+  auteurs: "ASTM International"
+  titre: >-
+    ASTM F1101-90(2003)e1 — Standard Specification for Ventilators Intended for
+    Use During Anesthesia (retirée en 2012)
+  publication: "ASTM International"
+  annee: 2003
+  url: "https://store.accuristech.com/standards/astm-f1101-90-2003-e1?product_id=1146563"
+  nature: norme
+  commentaire: >-
+    Norme **retirée en 2012**, supplantée par la famille 80601. Citée à titre
+    historique : elle régissait les ventilateurs d'anesthésie à l'époque du
+    Fabius GS de référence.
