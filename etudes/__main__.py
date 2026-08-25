@@ -7,7 +7,12 @@ tableaux de résultats. Chaque étude reste exécutable individuellement
 
 from __future__ import annotations
 
-from etudes import etude_03_commande, etude_altitude
+from etudes import (
+    etude_03_commande,
+    etude_06_defauts,
+    etude_07_diagnosticabilite,
+    etude_altitude,
+)
 
 
 def main() -> None:
@@ -15,6 +20,10 @@ def main() -> None:
     etude_03_commande.main()
     print()
     etude_altitude.main()
+    print()
+    etude_06_defauts.main()
+    print()
+    etude_07_diagnosticabilite.main()
 
 
 if __name__ == "__main__":
