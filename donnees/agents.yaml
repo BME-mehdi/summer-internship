@@ -1,0 +1,136 @@
+# Propriétés physico-chimiques des agents halogénés et du N₂O (§ 3.4, M7.6).
+#
+# Toute valeur porte : valeur (SI ou fraction), incertitude, distribution,
+# source et statut (schéma donnees/schema_references.json).
+# Statuts : a_verifier | valide_litterature | valide_manuel.
+#
+# Conventions d'unités (ADR-001) :
+#   masse molaire        kg·mol⁻¹
+#   pression de vapeur   Pa (à la température indiquée en commentaire)
+#   coefficients Antoine sans dimension (log10, P en mmHg, T en °C — voir pharmaco)
+#   coefficients de partage : sans dimension
+#   MAC : fraction (1 MAC = fraction molaire à 1 atm)
+#   chaleur de vaporisation : J·mol⁻¹
+
+# -- Sévoflurane -----------------------------------------------------------
+sevoflurane_masse_molaire:
+  valeur: 200.05e-3
+  unite: "kg/mol"
+  incertitude: 0.01e-3
+  distribution: deterministe
+  source: "Notice technique sévoflurane ; PubChem CID 5206"
+  statut: valide_litterature
+
+sevoflurane_pression_vapeur_20c:
+  valeur: 21300.0            # ~157 mmHg à 20 °C
+  unite: "Pa"
+  incertitude: 500.0
+  distribution: normale
+  source: "Monographie sévoflurane — à confirmer sur notice fabricant"
+  statut: a_verifier
+
+sevoflurane_partage_sang_gaz:
+  valeur: 0.65
+  unite: "sans_dimension"
+  incertitude: 0.05
+  distribution: normale
+  source: "Eger, Anesthesia & Analgesia — valeur classique"
+  statut: valide_litterature
+
+sevoflurane_partage_tissu_sang:
+  valeur: 1.7
+  unite: "sans_dimension"
+  incertitude: 0.3
+  distribution: normale
+  source: "Littérature pharmacocinétique — à consolider"
+  statut: a_verifier
+
+sevoflurane_mac:
+  valeur: 0.021             # 2,1 % à 1 atm chez l'adulte
+  unite: "fraction"
+  incertitude: 0.002
+  distribution: normale
+  source: "Valeur MAC adulte classique"
+  statut: valide_litterature
+
+sevoflurane_chaleur_vaporisation:
+  valeur: 32500.0
+  unite: "J/mol"
+  incertitude: 1500.0
+  distribution: normale
+  source: "Estimation d'après données thermodynamiques — à vérifier"
+  statut: a_verifier
+
+# -- Desflurane ------------------------------------------------------------
+desflurane_masse_molaire:
+  valeur: 168.04e-3
+  unite: "kg/mol"
+  incertitude: 0.01e-3
+  distribution: deterministe
+  source: "PubChem CID 42113"
+  statut: valide_litterature
+
+desflurane_pression_vapeur_20c:
+  valeur: 89900.0           # ~669 mmHg à 20 °C (proche de l'ébullition)
+  unite: "Pa"
+  incertitude: 2000.0
+  distribution: normale
+  source: "Monographie desflurane — vaporisateur chauffé requis"
+  statut: valide_litterature
+
+desflurane_partage_sang_gaz:
+  valeur: 0.42
+  unite: "sans_dimension"
+  incertitude: 0.03
+  distribution: normale
+  source: "Eger — valeur classique (agent le moins soluble)"
+  statut: valide_litterature
+
+desflurane_partage_tissu_sang:
+  valeur: 1.3
+  unite: "sans_dimension"
+  incertitude: 0.2
+  distribution: normale
+  source: "Littérature pharmacocinétique — à consolider"
+  statut: a_verifier
+
+desflurane_mac:
+  valeur: 0.060            # 6,0 % à 1 atm
+  unite: "fraction"
+  incertitude: 0.004
+  distribution: normale
+  source: "Valeur MAC adulte classique"
+  statut: valide_litterature
+
+desflurane_chaleur_vaporisation:
+  valeur: 28000.0
+  unite: "J/mol"
+  incertitude: 1500.0
+  distribution: normale
+  source: "Estimation thermodynamique — à vérifier"
+  statut: a_verifier
+
+# -- Protoxyde d'azote (N₂O) ----------------------------------------------
+n2o_masse_molaire:
+  valeur: 44.013e-3
+  unite: "kg/mol"
+  incertitude: 0.001e-3
+  distribution: deterministe
+  source: "PubChem CID 948"
+  statut: valide_litterature
+
+n2o_partage_sang_gaz:
+  valeur: 0.47
+  unite: "sans_dimension"
+  incertitude: 0.03
+  distribution: normale
+  source: "Eger — valeur classique"
+  statut: valide_litterature
+
+n2o_mac:
+  valeur: 1.04            # 104 % à 1 atm (MAC > 1 : nécessite hyperbarie)
+  unite: "fraction"
+  incertitude: 0.05
+  distribution: normale
+  source: "Valeur MAC classique du N₂O"
+  statut: valide_litterature

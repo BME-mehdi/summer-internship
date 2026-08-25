@@ -1,0 +1,76 @@
+# Propriétés des absorbants de CO₂ (chaux sodée et variantes, § 3.4, M7).
+#
+# Unités (ADR-001) :
+#   capacité d'absorption : mol de CO₂ par kg d'absorbant
+#   chaleur de réaction   : J·mol⁻¹ de CO₂ absorbé
+#   masse de charge       : kg
+#   fractions             : sans dimension
+#
+# La composition (présence d'hydroxydes forts KOH/NaOH) conditionne la
+# production de produits de dégradation (CO, composé A) en état desséché (M7.4).
+
+# -- Chaux sodée classique (avec hydroxydes forts) -------------------------
+chaux_sodee_capacite_co2:
+  valeur: 4.5               # mol CO₂ / kg (~ 20 L CO₂/100 g ≈ classique)
+  unite: "mol/kg"
+  incertitude: 0.5
+  distribution: normale
+  source: "Notice absorbant chaux sodée — à confirmer"
+  statut: a_verifier
+
+chaux_sodee_masse_charge:
+  valeur: 1.0               # kg d'absorbant dans le canister
+  unite: "kg"
+  incertitude: 0.05
+  distribution: normale
+  source: "Canister adulte typique"
+  statut: a_verifier
+
+chaux_sodee_chaleur_reaction:
+  valeur: 110000.0          # J/mol CO₂ (réaction exothermique)
+  unite: "J/mol"
+  incertitude: 10000.0
+  distribution: normale
+  source: "Enthalpie de neutralisation CO₂ + hydroxydes — ordre de grandeur"
+  statut: a_verifier
+
+chaux_sodee_fraction_hydroxydes_forts:
+  valeur: 0.030            # ~3 % KOH/NaOH
+  unite: "fraction"
+  incertitude: 0.005
+  distribution: normale
+  source: "Composition classique chaux sodée — à confirmer"
+  statut: a_verifier
+
+chaux_sodee_hydratation_nominale:
+  valeur: 0.15             # fraction massique d'eau à l'état neuf
+  unite: "fraction"
+  incertitude: 0.02
+  distribution: normale
+  source: "Teneur en eau nominale d'un absorbant frais"
+  statut: a_verifier
+
+chaux_sodee_seuil_dessiccation:
+  valeur: 0.05             # fraction d'eau sous laquelle l'absorbant est desséché
+  unite: "fraction"
+  incertitude: 0.01
+  distribution: normale
+  source: "Seuil de dessiccation à conséquence toxicologique — littérature"
+  statut: a_verifier
+
+# -- Absorbant sans hydroxydes forts (type Amsorb) -------------------------
+absorbant_sans_koh_capacite_co2:
+  valeur: 3.8
+  unite: "mol/kg"
+  incertitude: 0.5
+  distribution: normale
+  source: "Absorbant à base d'hydroxyde de calcium seul — à confirmer"
+  statut: a_verifier
+
+absorbant_sans_koh_fraction_hydroxydes_forts:
+  valeur: 0.0
+  unite: "fraction"
+  incertitude: 0.0
+  distribution: deterministe
+  source: "Absorbant conçu sans KOH/NaOH (production CO/composé A quasi nulle)"
+  statut: valide_litterature

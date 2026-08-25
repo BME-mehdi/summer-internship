@@ -1,0 +1,21 @@
+"""Point d'entrée des études scriptées sans écran (``python -m etudes``).
+
+Exécute successivement les études déterministes du projet et affiche leurs
+tableaux de résultats. Chaque étude reste exécutable individuellement
+(``python -m etudes.etude_XX``).
+"""
+
+from __future__ import annotations
+
+from etudes import etude_03_commande, etude_altitude
+
+
+def main() -> None:
+    """Exécute la suite d'études scriptées."""
+    etude_03_commande.main()
+    print()
+    etude_altitude.main()
+
+
+if __name__ == "__main__":
+    main()
