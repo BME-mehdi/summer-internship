@@ -44,7 +44,7 @@ etudes:
 	$(UV) run --extra etudes $(PY) -m etudes
 
 rapport:
-	@echo "Assemblage du rapport (M12) — outillage TeX/pandoc installé tardivement."
+	$(UV) run --extra etudes $(PY) -m etudes.rapport
 
 mutation:
 	$(UV) run --extra verif mutmut run

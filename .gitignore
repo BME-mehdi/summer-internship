@@ -16,3 +16,5 @@ figures/
 traces/
 *.parquet
 docs/rapport/*.pdf
+# Le rapport Markdown est un artefact de compilation régénéré par `make rapport`.
+docs/rapport/*.md
