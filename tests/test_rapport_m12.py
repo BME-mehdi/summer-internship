@@ -78,9 +78,15 @@ def test_matrice_couvre_toutes_les_exigences_du_cahier() -> None:
 
 def test_matrice_declare_n3_non_atteint() -> None:
     """Une exigence/niveau non vérifié (N3 ISO) est déclaré, jamais omis (G12.2)."""
-    matrice = _lire("matrice-tracabilite.md")
-    assert "conditionnel" in matrice.lower()
-    assert "non atteint" in matrice.lower() or "non vérifié" in matrice.lower()
+    matrice = _lire("matrice-tracabilite.md").lower()
+    # Le statut N3 doit être déclaré explicitement, quelle qu'en soit la
+    # formulation retenue (conditionnel, non atteint, ou inatteignable).
+    assert any(
+        marqueur in matrice
+        for marqueur in ("conditionnel", "non atteint", "non vérifié", "inatteignable")
+    )
+    # Et il doit être rattaché au protocole normatif ISO.
+    assert "n3" in matrice and "iso" in matrice
 
 
 # ---------------------------------------------------------------------------

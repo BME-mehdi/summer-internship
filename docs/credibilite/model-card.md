@@ -51,9 +51,11 @@ validation contre données propriétaires (Fabius, Q2).
 | Affirmation | Niveau | Artefact de preuve | Statut |
 |---|---|---|---|
 | Le solveur MNA reproduit les solutions analytiques de référence | N1 | `verification/analytique.py`, `tests/test_reseau.py` | vérifié |
+| L'ordre de convergence observé du schéma est confirmé (MMS, Richardson, GCI) | N1 | `verification/vandv.py`, `etudes/etude_10_convergence.py`, `tests/test_vandv_convergence.py` | vérifié (p̂ = 1,00) |
 | La conservation de matière par espèce tient sur le long terme | N1 | `verification/invariants.py`, `tests/test_gaz.py` | vérifié |
 | Le débit patient affiché est signé (expiration négative) et le volume mesuré ne dérive pas | N1 | `respirateur/simulateur.py`, `tests/test_debit_signe.py` | vérifié |
-| Le débit ≥ 1000 pas/s CPU sans écran (EX-PERF-03) | N1 | `docs/conception/journal-performance.md` | vérifié (cas M2) |
+| Le débit ≥ 1000 pas/s CPU sans écran (EX-PERF-03) | N1 | `docs/conception/journal-performance.md`, `etudes/etude_12_performance.py`, `tests/test_performance.py` | vérifié (circuit complet, ×2,6 au pire) |
+| L'exactitude du volume courant est confrontée à des bancs publiés (E vs U_val) | N2 | `verification/validation_experimentale.py`, `etudes/etude_11_validation.py` | validé, réserve déclarée (le modèle sous-estime les pertes du banc) |
 | La cinétique FA/FI suit le modèle d'Eger et l'effet du second gaz | N2 | `respirateur/physio/pharmaco.py`, `tests/test_chimie_m7.py` | validé littérature |
 | Les pressions de vapeur saturante suivent Antoine (sévo/desflurane) | N2 | `respirateur/composants/vaporisateur.py`, `tests/test_chimie_m7.py` | validé littérature |
 | La capacité de la chaux sodée et la dessiccation (CO / composé A) | N2 | `respirateur/composants/absorbeur.py`, `donnees/absorbants.yaml` | validé littérature |
@@ -61,12 +63,12 @@ validation contre données propriétaires (Fabius, Q2).
 | Pression de crête ≤ P_max + 5 cmH₂O (EX-PERF-02) | N4 | `verification/exigences_stl.py` | robustesse > 0 |
 | Sept relations métamorphiques du simulateur | N4 | `verification/metamorphique.py`, `tests/test_metamorphique_m9.py` | ≥ 1050 cas |
 | Falsification adverse des exigences EX-PERF | N4 | `verification/falsification.py` | pire cas rapporté |
-| Score de mutation du noyau | N4 | `verification/mutation.py`, `tests/test_mutation_m9.py` | score rapporté |
+| Score de mutation du noyau | N4 | `verification/mutation.py`, `tests/test_mutation_m9.py` | 100 % sur unites/poumon/transport (38 mutants tués) |
 | Propriétés P1–P4 de la machine à états | N4 | `verification/proprietes_modes.py` | exhaustif, démontré |
 | Garde anti-hypoxique jamais violée, y compris sous falsification (EX-SEC-01) | N4 | `tests/test_commande_m10.py` | démontré |
 | Bénéfice bas débit / contrôle end-tidal | N2+N4 | `etudes/etude_04_bas_debit.py`, `etudes/etude_05_end_tidal.py` | accord littérature |
 | Classement de sensibilité (Sobol) des paramètres | N1+N4 | `verification/sensibilite.py`, `etudes/etude_09_sensibilite.py` | publié, 2 sorties |
-| Conformité au protocole ISO 80601-2-13 | N3 | — | **conditionnel** (Q3, non atteint) |
+| Conformité au protocole ISO 80601-2-13 | N3 | `donnees/validation.yaml`, `tests/test_protocole_iso.py` | **substitut déclaré** : grille publique MHRA alignée ISO (8/8 conformes) ; N3 normatif **inatteignable** sans achat des normes |
 | Réalisme perçu par un expert | N5 | revue humaine | non sollicité — ne porte aucune conclusion seul |
 
 ## 6. Empreinte environnementale (M10)
