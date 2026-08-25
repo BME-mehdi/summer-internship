@@ -11,6 +11,7 @@ from etudes import (
     etude_03_commande,
     etude_06_defauts,
     etude_07_diagnosticabilite,
+    etude_08_falsification,
     etude_altitude,
 )
 
@@ -24,6 +25,8 @@ def main() -> None:
     etude_06_defauts.main()
     print()
     etude_07_diagnosticabilite.main()
+    print()
+    etude_08_falsification.main()
 
 
 if __name__ == "__main__":
