@@ -7,7 +7,7 @@
 PY := python
 UV := uv
 
-.PHONY: aide verifier lint typage tests invariants demo etudes figures rapport mutation nettoyer installer
+.PHONY: aide verifier lint typage tests invariants demo etudes figures rapport memoire mutation nettoyer installer
 
 aide:
 	@echo "Cibles disponibles :"
@@ -17,6 +17,7 @@ aide:
 	@echo "  etudes     — exécute les études scriptées sans écran"
 	@echo "  figures    — génère les figures de publication (nécessite matplotlib)"
 	@echo "  rapport    — assemble le rapport final"
+	@echo "  memoire    — assemble le mémoire de thèse (corps + figures + biblio)"
 	@echo "  mutation   — test de mutation du noyau"
 	@echo "  nettoyer   — supprime les artefacts transitoires"
 
@@ -49,6 +50,9 @@ figures:
 
 rapport:
 	$(UV) run --extra etudes $(PY) -m etudes.rapport
+
+memoire:
+	$(UV) run --extra etudes $(PY) -m etudes.memoire
 
 mutation:
 	$(UV) run --extra verif mutmut run
