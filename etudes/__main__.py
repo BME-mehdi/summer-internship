@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from etudes import (
     etude_03_commande,
+    etude_04_bas_debit,
+    etude_05_end_tidal,
     etude_06_defauts,
     etude_07_diagnosticabilite,
     etude_08_falsification,
@@ -21,6 +23,10 @@ def main() -> None:
     etude_03_commande.main()
     print()
     etude_altitude.main()
+    print()
+    etude_04_bas_debit.main()
+    print()
+    etude_05_end_tidal.main()
     print()
     etude_06_defauts.main()
     print()

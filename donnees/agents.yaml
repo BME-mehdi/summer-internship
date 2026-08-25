@@ -134,3 +134,65 @@ n2o_mac:
   distribution: normale
   source: "Valeur MAC classique du N₂O"
   statut: valide_litterature
+
+# -- Consommation, coût et empreinte carbone (M10) -------------------------
+# Masse volumique du liquide anesthésique (pour convertir moles/volume gazeux
+# délivré en mL de liquide consommé).
+sevoflurane_masse_volumique_liquide:
+  valeur: 1520.0
+  unite: "kg/m^3"
+  incertitude: 10.0
+  distribution: normale
+  source: "Notice sévoflurane — densité du liquide à 20 °C"
+  statut: valide_litterature
+
+desflurane_masse_volumique_liquide:
+  valeur: 1465.0
+  unite: "kg/m^3"
+  incertitude: 10.0
+  distribution: normale
+  source: "Notice desflurane — densité du liquide à 20 °C"
+  statut: valide_litterature
+
+# Coût unitaire indicatif du liquide (fortement dépendant du marché → a_verifier).
+sevoflurane_cout_par_ml:
+  valeur: 0.35
+  unite: "unite_monetaire/mL"
+  incertitude: 0.15
+  distribution: uniforme
+  source: "Ordre de grandeur marché hospitalier — à confirmer localement"
+  statut: a_verifier
+
+desflurane_cout_par_ml:
+  valeur: 0.55
+  unite: "unite_monetaire/mL"
+  incertitude: 0.20
+  distribution: uniforme
+  source: "Ordre de grandeur marché hospitalier — à confirmer localement"
+  statut: a_verifier
+
+# Potentiel de réchauffement global (PRG/GWP à 100 ans), sans dimension :
+# kg CO₂-équivalent par kg d'agent émis.
+sevoflurane_prg_100ans:
+  valeur: 130.0
+  unite: "kgCO2e/kg"
+  incertitude: 15.0
+  distribution: normale
+  source: "Sulbaek Andersen et al., Anesth Analg 2010 — PRG100 sévoflurane"
+  statut: valide_litterature
+
+desflurane_prg_100ans:
+  valeur: 2540.0
+  unite: "kgCO2e/kg"
+  incertitude: 200.0
+  distribution: normale
+  source: "Sulbaek Andersen et al., Anesth Analg 2010 — PRG100 desflurane"
+  statut: valide_litterature
+
+n2o_prg_100ans:
+  valeur: 265.0
+  unite: "kgCO2e/kg"
+  incertitude: 20.0
+  distribution: normale
+  source: "GIEC AR5 — PRG100 du protoxyde d'azote"
+  statut: valide_litterature
